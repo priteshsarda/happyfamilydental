@@ -1,0 +1,15 @@
+CRITICAL - 2026-04-16 17:12:05 --> ErrorException: Undefined array key "subtitle"
+[Method: GET, Route: /]
+in APPPATH\Views\frontend\home.php on line 409.
+ 1 APPPATH\Views\frontend\home.php(409): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined array key "subtitle"', 'C:\\xampp\\htdocs\\demo-website\\happyfamilydental\\app\\Views\\frontend\\home.php', 409)
+ 2 SYSTEMPATH\View\View.php(240): include('C:\\xampp\\htdocs\\demo-website\\happyfamilydental\\app\\Views\\frontend\\home.php')
+ 3 SYSTEMPATH\View\View.php(243): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render('frontend/home', [], true)
+ 5 APPPATH\Controllers\Home.php(12): view('frontend/home', [...])
+ 6 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Home->index()
+ 7 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\demo-website\\happyfamilydental\\public\\index.php')

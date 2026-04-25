@@ -1,0 +1,13 @@
+CRITICAL - 2026-04-03 04:35:24 --> Error: Class "Kint\Value\Context\BaseContext" not found
+[Method: GET, Route: /]
+in SYSTEMPATH/ThirdParty/Kint/Kint.php on line 391.
+ 1 SYSTEMPATH/ThirdParty/Kint/Kint.php(570): Kint\Kint::getBasesFromParamInfo()
+ 2 SYSTEMPATH/Debug/Toolbar.php(424): Kint\Kint::dump()
+ 3 SYSTEMPATH/Filters/DebugToolbar.php(44): CodeIgniter\Debug\Toolbar->prepare()
+ 4 SYSTEMPATH/Filters/Filters.php(278): CodeIgniter\Filters\DebugToolbar->after()
+ 5 SYSTEMPATH/Filters/Filters.php(364): CodeIgniter\Filters\Filters->runAfter()
+ 6 SYSTEMPATH/CodeIgniter.php(393): CodeIgniter\Filters\Filters->runRequired()
+ 7 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->runRequiredAfterFilters()
+ 8 SYSTEMPATH/Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH/Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+10 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb()

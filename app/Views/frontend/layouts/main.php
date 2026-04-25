@@ -1,0 +1,235 @@
+<?php
+$isHomeActive = url_is('/');
+$isAboutActive = url_is('about-us') || url_is('about-us-demo');
+$isKidsDentistryActive = url_is('services/kids-dentistry');
+$isFamilyDentistryActive = url_is('services/family-dentistry');
+$isOrthodonticsActive = url_is('services/orthodontics');
+$isLaserTongueTieActive = url_is('services/laser-tongue-tie-surgery');
+$isServicesActive = $isKidsDentistryActive || $isFamilyDentistryActive || $isOrthodonticsActive || $isLaserTongueTieActive || url_is('services');
+$isContactActive = url_is('contact');
+$isBookAppointmentActive = url_is('book-appointment');
+?>
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><?= esc($title ?? 'Happy Family Dental Clinic') ?></title>
+    <link rel="icon" type="image/png" href="<?= base_url('assets/frontend/images/logo/logo.webp') ?>">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css">
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.theme.default.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/lightgallery/2.7.1/css/lightgallery.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="<?= base_url('assets/frontend/css/main.css') ?>">
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="container">
+            <nav class="navbar navbar-expand-lg p-0">
+                <a class="site-logo" href="<?= base_url('/') ?>">
+                    <img src="<?= base_url('assets/frontend/images/logo/logo.webp') ?>" alt="Happy Family Dental Clinic"
+                        class="img-fluid">
+                </a>
+
+                <button class="nav-toggler navbar-toggler" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#mainNav">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="mainNav">
+                    <ul class="nav-menu navbar-nav ms-auto align-items-lg-center">
+                        <li>
+                            <a class="nav-link <?= $isHomeActive ? 'active' : '' ?>" href="<?= base_url('/') ?>">Home</a>
+                        </li>
+                        <li>
+                            <a class="nav-link <?= $isAboutActive ? 'active' : '' ?>"
+                                href="<?= base_url('about-us') ?>">About Us</a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link <?= $isServicesActive ? 'active' : '' ?>" href="#"
+                                id="servicesDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                                Services <i class="fa-solid fa-chevron-down ms-1 dropdown-icon"></i>
+                            </a>
+
+                            <ul class="dropdown-menu" aria-labelledby="servicesDropdown">
+                                <li>
+                                    <a class="dropdown-item <?= $isKidsDentistryActive ? 'active' : '' ?>" href="<?= base_url('services/kids-dentistry') ?>">
+                                        Kids Dentistry
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item <?= $isFamilyDentistryActive ? 'active' : '' ?>" href="<?= base_url('services/family-dentistry') ?>">
+                                        Family Dentistry
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item <?= $isOrthodonticsActive ? 'active' : '' ?>" href="<?= base_url('services/orthodontics') ?>">
+                                        Orthodontics
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item <?= $isLaserTongueTieActive ? 'active' : '' ?>"
+                                        href="<?= base_url('services/laser-tongue-tie-surgery') ?>">
+                                        Laser Tongue Tie Surgery
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+                        <li>
+                            <a class="nav-link <?= $isContactActive ? 'active' : '' ?>"
+                                href="<?= base_url('contact') ?>">Contact</a>
+                        </li>
+                        <!-- <li class="ms-lg-4 mt-3 mt-lg-0">
+                            <a class="btn btn-primary <?= $isBookAppointmentActive ? 'active' : '' ?>"
+                                href="<?= base_url('book-appointment') ?>">
+                                Book Appointment
+                            </a>
+                        </li> -->
+                    </ul>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <?= $this->renderSection('banner') ?>
+    <?= $this->renderSection('content') ?>
+
+    <footer class="site-footer">
+        <div class="footer-atmosphere" aria-hidden="true">
+            <span class="footer-orb footer-orb-one"></span>
+            <span class="footer-orb footer-orb-two"></span>
+            <span class="footer-grid"></span>
+            <span class="footer-dots footer-dots-left"></span>
+            <span class="footer-dots footer-dots-right"></span>
+            <span class="footer-arc footer-arc-one"></span>
+            <span class="footer-wave footer-wave-one"></span>
+            <span class="footer-wave footer-wave-two"></span>
+            <span class="footer-symbol footer-symbol-tooth"><i class="fa-solid fa-tooth"></i></span>
+            <span class="footer-symbol footer-symbol-plus"><i class="fa-solid fa-plus"></i></span>
+        </div>
+        <div class="container">
+            <div class="row g-4 align-items-start">
+                <div class="col-lg-4 col-md-6 footer-brand-col">
+                    <a href="<?= base_url('/') ?>" class="footer-logo mb-3 d-inline-block">
+                        <img src="<?= base_url('assets/frontend/images/logo/logo-transperant.png') ?>"
+                            alt="DentalCare Clinic" class="img-fluid">
+                    </a>
+
+                    <p class="mb-3">
+                        Your trusted dental clinic for kids, braces, tongue tie care, and family dentistry across
+                        Pune, with a focus on comfort, clarity, and compassionate treatment.
+                    </p>
+
+                    <div class="footer-note">
+                        <i class="fa-solid fa-tooth"></i>
+                        <span>Comfort-first care with modern technology and a friendly clinical team.</span>
+                    </div>
+
+                    <div class="footer-social">
+                        <a href="#" target="_blank" rel="noopener"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" target="_blank" rel="noopener"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" target="_blank" rel="noopener"><i class="fa-brands fa-twitter"></i></a>
+                        <a href="#" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="https://wa.me/918600100430" target="_blank" rel="noopener" class="whatsapp">
+                            <i class="fa-brands fa-whatsapp"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="col-lg-2 col-md-6">
+                    <h5 class="footer-heading">Quick Links</h5>
+                    <ul class="footer-links">
+                        <li><a href="<?= base_url('/') ?>">Home</a></li>
+                        <li><a href="<?= base_url('about-us') ?>">About Us</a></li>
+                        <li><a href="<?= base_url('services') ?>">Services</a></li>
+                        <li><a href="<?= base_url('contact') ?>">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-2 col-md-6">
+                    <h5 class="footer-heading">Our Services</h5>
+                    <ul class="footer-links">
+                        <li>
+                            <a href="<?= base_url('services/kids-dentistry') ?>">
+                                Kids Dentistry
+                            </a>
+                        </li>
+                        <li>
+                            <a href="<?= base_url('services/family-dentistry') ?>">
+                                Family Dentistry
+                            </a>
+                        </li>
+                        <li>
+                            <a href="<?= base_url('services/orthodontics') ?>">
+                                Orthodontics
+                            </a>
+                        </li>
+                        <li>
+                            <a href="<?= base_url('services/laser-tongue-tie-surgery') ?>">
+                                Laser Tongue Tie Surgery
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-2 col-md-6">
+                    <h5 class="footer-heading">Our Locations</h5>
+                    <ul class="footer-links footer-location-links">
+                        <li>
+                            <a href="https://www.google.com/maps/search/?api=1&query=Happy+Kid+Dental+Clinic+Children+Dentist+Orthodontics+Tongue+Tie+Center+Kharadi+Pune"
+                                target="_blank" rel="noopener">
+                                Kharadi
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://www.google.com/maps/search/?api=1&query=Happy+Kid+Dental+Clinic+Hadapsar+Pune"
+                                target="_blank" rel="noopener">
+                                Hadapsar
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://www.google.com/maps/search/?api=1&query=Happy+Kid+and+Family+Dental+Clinic+Keshav+Nagar+Pune"
+                                target="_blank" rel="noopener">
+                                Keshav Nagar
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-2 col-md-6">
+                    <h5 class="footer-heading">We're Available</h5>
+                    <ul class="footer-links footer-hours-list">
+                        <li><strong>Monday - Saturday</strong><br>09:00 AM - 08:00 PM</li>
+                        <li><strong>Sunday</strong><br>By Appointment Only</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-divider"></div>
+            <div class="row justify-content-center mt-4">
+                <div class="col-md-6">
+                    <p class="mb-0 copyright text-center">
+                        &copy; <?= date('Y') ?> Happy Family Dental Clinic. All Rights Reserved.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lightgallery/2.7.1/lightgallery.min.js"></script>
+    <script src="<?= base_url('assets/frontend/js/main.js') ?>"></script>
+</body>
+
+</html>
