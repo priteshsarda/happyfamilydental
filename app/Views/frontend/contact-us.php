@@ -7,6 +7,10 @@ $internalBreadcrumbs = [
     ['label' => 'Contact Us'],
 ];
 
+$contactSuccess = session()->getFlashdata('contact_success');
+$contactError = session()->getFlashdata('contact_error');
+$contactOldInput = session()->getFlashdata('_ci_old_input') ?? [];
+
 $primaryPhoneDisplay = '+91 8600100430';
 $primaryPhoneLink = 'tel:+918600100430';
 $primaryWhatsappLink = 'https://wa.me/918600100430';
@@ -172,23 +176,39 @@ $contactTags = [
                                 <p>Use the form below and we will help you with the next available slot.</p>
                             </div>
 
-                            <form action="#" method="post" class="contact-book-form">
+                            <?php if ($contactSuccess): ?>
+                                <div class="alert alert-success" role="alert">
+                                    <?= esc($contactSuccess) ?>
+                                </div>
+                            <?php endif; ?>
+
+                            <?php if ($contactError): ?>
+                                <div class="alert alert-danger" role="alert">
+                                    <?= esc($contactError) ?>
+                                </div>
+                            <?php endif; ?>
+
+                            <form action="<?= base_url('contact') ?>" method="post" class="contact-book-form">
+                                <?= csrf_field() ?>
                                 <div class="mb-3">
-                                    <input type="text" name="name" class="form-control" placeholder="Full Name" required>
+                                    <input type="text" name="name" class="form-control" placeholder="Full Name"
+                                        value="<?= esc($contactOldInput['name'] ?? '') ?>" required>
                                 </div>
 
                                 <div class="row g-3">
                                     <div class="col-md-6">
-                                        <input type="tel" name="phone" class="form-control" placeholder="Phone Number" required>
+                                        <input type="tel" name="phone" class="form-control" placeholder="Phone Number"
+                                            value="<?= esc($contactOldInput['phone'] ?? '') ?>" required>
                                     </div>
                                     <div class="col-md-6">
-                                        <input type="email" name="email" class="form-control" placeholder="Email Address">
+                                        <input type="email" name="email" class="form-control" placeholder="Email Address"
+                                            value="<?= esc($contactOldInput['email'] ?? '') ?>">
                                     </div>
                                 </div>
 
                                 <div class="mt-3">
                                     <textarea name="message" rows="4" class="form-control"
-                                        placeholder="Tell us how we can help"></textarea>
+                                        placeholder="Tell us how we can help"><?= esc($contactOldInput['message'] ?? '') ?></textarea>
                                 </div>
 
                                 <button type="submit" class="btn btn-primary w-100 submit-btn contact-book-btn mt-3">
