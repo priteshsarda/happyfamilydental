@@ -50,50 +50,54 @@
 
             <!-- CARD 1 -->
             <div class="col-lg-3 col-md-6">
-                <div class="dentistry-card" data-bs-toggle="pill" data-bs-target="#tab-kids">
+                <a href="<?= base_url('services/kids-dentistry') ?>" class="dentistry-card"
+                    aria-label="View Kids Dentistry page">
                     <div class="dentistry-img">
                         <img src="<?= base_url('assets/frontend/images/speciality/kids-.png') ?>" class="img-fluid"
                             alt="Kids Dentistry">
                     </div>
                     <h5>Kids Dentistry</h5>
                     <span class="dentistry-line blue-line"></span>
-                </div>
+                </a>
             </div>
 
             <!-- CARD 2 -->
             <div class="col-lg-3 col-md-6">
-                <div class="dentistry-card" data-bs-toggle="pill" data-bs-target="#tab-adult">
+                <a href="<?= base_url('services/family-dentistry') ?>" class="dentistry-card"
+                    aria-label="View Family Dentistry page">
                     <div class="dentistry-img">
                         <img src="<?= base_url('assets/frontend/images/speciality/family-.png') ?>" class="img-fluid"
                             alt="Family Dentistry">
                     </div>
                     <h5>Family Dentistry</h5>
                     <span class="dentistry-line pink-line"></span>
-                </div>
+                </a>
             </div>
 
             <!-- CARD 3 -->
             <div class="col-lg-3 col-md-6">
-                <div class="dentistry-card" data-bs-toggle="pill" data-bs-target="#tab-ortho">
+                <a href="<?= base_url('services/orthodontics') ?>" class="dentistry-card"
+                    aria-label="View Orthodontics page">
                     <div class="dentistry-img">
                         <img src="<?= base_url('assets/frontend/images/speciality/ortho-.png') ?>" class="img-fluid"
                             alt="Orthodontics">
                     </div>
                     <h5>Orthodontics</h5>
                     <span class="dentistry-line purple-line"></span>
-                </div>
+                </a>
             </div>
 
             <!-- CARD 4 -->
             <div class="col-lg-3 col-md-6">
-                <div class="dentistry-card" data-bs-toggle="pill" data-bs-target="#tab-laser">
+                <a href="<?= base_url('services/laser-tongue-tie-surgery') ?>" class="dentistry-card"
+                    aria-label="View Laser Tongue Tie Surgery page">
                     <div class="dentistry-img">
                         <img src="<?= base_url('assets/frontend/images/speciality/laser-.png') ?>" class="img-fluid"
                             alt="Laser Tongue Tie Surgery">
                     </div>
                     <h5>Laser Tongue Tie Surgery</h5>
                     <span class="dentistry-line green-line"></span>
-                </div>
+                </a>
             </div>
 
         </div>
@@ -214,7 +218,7 @@
             <div class="patient-card">
                 <div class="testi_video_wrapper">
                     <img loading="lazy"
-                        src="<?= base_url('assets/frontend/images/patients-speaks/patients-speak-1.jpg') ?>"
+                        src="<?= base_url('assets/frontend/images/patients-speaks/Y-sXVAsYSTw-SD.jpg') ?>"
                         alt="patients-speak" class="video-thumbnail" data-video="Y-sXVAsYSTw">
                     <div class="play-btn" data-video="Y-sXVAsYSTw">
                         <i class="fas fa-play"></i>
@@ -224,9 +228,9 @@
             <div class="patient-card">
                 <div class="testi_video_wrapper">
                     <img loading="lazy"
-                        src="<?= base_url('assets/frontend/images/patients-speaks/patients-speak-2.jpg') ?>"
-                        alt="patients-speak" class="video-thumbnail" data-video="mw6UlMR-CIk">
-                    <div class="play-btn" data-video="mw6UlMR-CIk">
+                        src="<?= base_url('assets/frontend/images/patients-speaks/jhNGXIvicJk-SD.jpg') ?>"
+                        alt="patients-speak" class="video-thumbnail" data-video="jhNGXIvicJk">
+                    <div class="play-btn" data-video="jhNGXIvicJk">
                         <i class="fas fa-play"></i>
                     </div>
                 </div>
@@ -234,9 +238,9 @@
             <div class="patient-card">
                 <div class="testi_video_wrapper">
                     <img loading="lazy"
-                        src="<?= base_url('assets/frontend/images/patients-speaks/patients-speak-3.jpg') ?>"
-                        alt="patients-speak" class="video-thumbnail" data-video="http://TOYYwusgsuQ">
-                    <div class="play-btn" data-video="TOYYwusgsuQ">
+                        src="<?= base_url('assets/frontend/images/patients-speaks/wfRRVK86du0-SD.jpg') ?>"
+                        alt="patients-speak" class="video-thumbnail" data-video="wfRRVK86du0">
+                    <div class="play-btn" data-video="wfRRVK86du0">
                         <i class="fas fa-play"></i>
                     </div>
                 </div>
@@ -244,13 +248,90 @@
             <div class="patient-card">
                 <div class="testi_video_wrapper">
                     <img loading="lazy"
-                        src="<?= base_url('assets/frontend/images/patients-speaks/patients-speak-4.jpg') ?>"
-                        alt="patients-speak" class="video-thumbnail" data-video="http://L6SXbyOG2Pw">
-                    <div class="play-btn" data-video="L6SXbyOG2Pw">
+                        src="<?= base_url('assets/frontend/images/patients-speaks/00XHi6HGuFw-SD.jpg') ?>"
+                        alt="patients-speak" class="video-thumbnail" data-video="00XHi6HGuFw">
+                    <div class="play-btn" data-video="00XHi6HGuFw">
                         <i class="fas fa-play"></i>
                     </div>
                 </div>
             </div>
+            <div class="patient-card">
+                <div class="testi_video_wrapper">
+                    <img loading="lazy"
+                        src="<?= base_url('assets/frontend/images/patients-speaks/8xvlW1LicXc-SD.jpg') ?>"
+                        alt="patients-speak" class="video-thumbnail" data-video="8xvlW1LicXc">
+                    <div class="play-btn" data-video="8xvlW1LicXc">
+                        <i class="fas fa-play"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="patient-card">
+                <div class="testi_video_wrapper">
+                    <img loading="lazy"
+                        src="<?= base_url('assets/frontend/images/patients-speaks/ocNR5GXhSwI-SD.jpg') ?>"
+                        alt="patients-speak" class="video-thumbnail" data-video="ocNR5GXhSwI">
+                    <div class="play-btn" data-video="ocNR5GXhSwI">
+                        <i class="fas fa-play"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="patient-card">
+                <div class="testi_video_wrapper">
+                    <img loading="lazy"
+                        src="<?= base_url('assets/frontend/images/patients-speaks/GZJ5krMasKs-SD.jpg') ?>"
+                        alt="patients-speak" class="video-thumbnail" data-video="GZJ5krMasKs">
+                    <div class="play-btn" data-video="GZJ5krMasKs">
+                        <i class="fas fa-play"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="patient-card">
+                <div class="testi_video_wrapper">
+                    <img loading="lazy"
+                        src="<?= base_url('assets/frontend/images/patients-speaks/iVgIU_kpVyY-SD.jpg') ?>"
+                        alt="patients-speak" class="video-thumbnail" data-video="iVgIU_kpVyY">
+                    <div class="play-btn" data-video="iVgIU_kpVyY">
+                        <i class="fas fa-play"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="patient-card">
+                <div class="testi_video_wrapper">
+                    <img loading="lazy"
+                        src="<?= base_url('assets/frontend/images/patients-speaks/Pt5pRZVXifs-SD.jpg') ?>"
+                        alt="patients-speak" class="video-thumbnail" data-video="Pt5pRZVXifs">
+                    <div class="play-btn" data-video="Pt5pRZVXifs">
+                        <i class="fas fa-play"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="patient-card">
+                <div class="testi_video_wrapper">
+                    <img loading="lazy"
+                        src="<?= base_url('assets/frontend/images/patients-speaks/hNFVxWw9zSo-SD.jpg') ?>"
+                        alt="patients-speak" class="video-thumbnail" data-video="hNFVxWw9zSo">
+                    <div class="play-btn" data-video="hNFVxWw9zSo">
+                        <i class="fas fa-play"></i>
+                    </div>
+                </div>
+            </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
         </div>
     </div>
 </section>
@@ -272,9 +353,6 @@
                     They made me feel completely comfortable throughout the treatment.
                 </p>
                 <div class="testimonial-author">
-                    <div class="author-avatar">
-                        <img src="https://i.pravatar.cc/80?img=68" alt="Rahul Sharma">
-                    </div>
                     <div>
                         <strong>Rahul Sharma</strong>
                         <span>Software Engineer</span>
@@ -288,9 +366,6 @@
                     The teeth whitening results were outstanding and done with zero pain.
                 </p>
                 <div class="testimonial-author">
-                    <div class="author-avatar">
-                        <img src="https://i.pravatar.cc/80?img=44" alt="Sneha Patel">
-                    </div>
                     <div>
                         <strong>Sneha Patel</strong>
                         <span>Teacher</span>
@@ -304,9 +379,6 @@
                     The root canal treatment was completely painless. Best dental experience ever!
                 </p>
                 <div class="testimonial-author">
-                    <div class="author-avatar">
-                        <img src="https://i.pravatar.cc/80?img=12" alt="Amit Verma">
-                    </div>
                     <div>
                         <strong>Amit Verma</strong>
                         <span>Business Owner</span>
@@ -320,6 +392,12 @@
 
 
 <?php
+$buildAppointmentWhatsappLink = static function (string $phoneNumber, string $locationName): string {
+    return 'https://wa.me/' . $phoneNumber . '?text=' . rawurlencode(
+        "Hello, I would like to book an appointment at the {$locationName} clinic."
+    );
+};
+
 $locationShowcaseItems = [
     [
         'card_class' => 'location-spotlight-card--blue',
@@ -329,7 +407,7 @@ $locationShowcaseItems = [
         'address' => 'Gate Number 4, Clover Galleria 02, Fountain Road,  near Forest Society, EON Free Zone, Kharadi, Pune, Maharashtra 411014',
         'phone_display' => '+91 8600100430',
         'phone_link' => 'tel:+918600100430',
-        'whatsapp_link' => 'https://wa.me/918600100430',
+        'whatsapp_link' => $buildAppointmentWhatsappLink('918600100430', 'Kharadi'),
         'map_link' => 'https://www.google.com/maps/search/?api=1&query=Happy+Kid+Dental+Clinic+Children+Dentist+Orthodontics+Tongue+Tie+Center+Kharadi+Pune',
         'map_embed_url' => 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d50898.100781314795!2d73.91308564506119!3d18.527818718367477!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc2c34ca07efdd1%3A0xe062e822a5e20784!2sHappy%20Kid%20Dental%20Clinic%20%7C%20Children%20Dentist%20%7C%20Orthodontics%20%26%20Tongue%20Tie%20Center!5e0!3m2!1sen!2sin!4v1776358331643!5m2!1sen!2sin',
         'meta_service' => 'Best suited for pediatric, orthodontic and tongue tie visits',
@@ -342,7 +420,7 @@ $locationShowcaseItems = [
         'address' => 'City Center, near Vaibhav Complex, Laxmi Vihar, Hadapsar, Pune, Maharashtra 411028',
         'phone_display' => '+91 8600001623',
         'phone_link' => 'tel:+918600001623',
-        'whatsapp_link' => 'https://wa.me/918600001623',
+        'whatsapp_link' => $buildAppointmentWhatsappLink('918600001623', 'Hadapsar'),
         'map_link' => 'https://www.google.com/maps/search/?api=1&query=Happy+Kid+Dental+Clinic+Hadapsar+Pune',
         'map_embed_url' => 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d236.47455124216705!2d73.92972506582741!3d18.502094110765682!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc2c17c1af079ef%3A0xac31b5942c5c0515!2sHappy%20Kid%20Dental%20Clinic%20%7C%20Children%20Dentist%20%7C%20Braces%20%7C%20Tongue%20Tie%20Specialist%20%7C%20Best%20Kids%20Dentist%20In%20Hadapsar!5e0!3m2!1sen!2sin!4v1776358392137!5m2!1sen!2sin',
         'meta_service' => 'Ideal for kids dental care, braces and tongue tie treatment',
@@ -355,7 +433,7 @@ $locationShowcaseItems = [
         'address' => 'Shop No. 4, GODREJ REJUVE, Ground Floor,near Renuka Mata Mandir, Keshav Nagar, Pune, Maharashtra 411036',
         'phone_display' => '+91 9766662531',
         'phone_link' => 'tel:+919766662531',
-        'whatsapp_link' => 'https://wa.me/919766662531',
+        'whatsapp_link' => $buildAppointmentWhatsappLink('919766662531', 'Keshav Nagar'),
         'map_link' => 'https://www.google.com/maps/search/?api=1&query=Happy+Kid+and+Family+Dental+Clinic+Keshav+Nagar+Pune',
         'map_embed_url' => 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15131.056255640633!2d73.92705188904254!3d18.5395610487743!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc2c371ee8c3e71%3A0x2566c7fb24fb98b2!2sHappy%20Kid%20%26%20Family%20Dental%20Clinic!5e0!3m2!1sen!2sin!4v1776358553880!5m2!1sen!2sin',
         'meta_service' => 'A family-friendly clinic for both children and adults',
