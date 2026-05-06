@@ -63,6 +63,44 @@ $(document).ready(function(){
             992:{ items:3 }
         }
     });
+
+    $(".service-gallery-carousel").owlCarousel({
+        loop: true,
+        margin: 24,
+        nav: true,
+        dots: true,
+        autoplay: true,
+        autoplayTimeout: 4200,
+        autoplayHoverPause: true,
+        smartSpeed: 750,
+        responsive: {
+            0: {
+                items: 1
+            },
+            768: {
+                items: 2
+            },
+            1200: {
+                items: 3
+            }
+        }
+    });
+
+    $('.service-gallery-lightbox').each(function () {
+        if (typeof lightGallery === 'function') {
+            lightGallery(this, {
+                selector: '.service-gallery-link'
+            });
+        }
+    });
+
+    $('.about-gallery-lightbox').each(function () {
+        if (typeof lightGallery === 'function') {
+            lightGallery(this, {
+                selector: '.about-gallery-link'
+            });
+        }
+    });
 });
 
 

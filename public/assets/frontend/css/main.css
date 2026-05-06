@@ -5,10 +5,23 @@
   --section-background: #f5fbfc;
 }
 
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
 body {
   font-family: "Poppins", sans-serif;
   background: var(--background);
   line-height: 1.6;
+  max-width: 100%;
+  overflow-x: hidden;
 }
 .section {
   background-color: var(--section-background);
@@ -635,6 +648,8 @@ body {
   cursor: pointer;
   transition: all 0.4s ease;
   height: 100%;
+  color: inherit;
+  text-decoration: none;
 
   display: flex;
   align-items: center;
@@ -960,11 +975,24 @@ body {
   margin-bottom: 0;
 }
 
+.testimonial-owl-carousel .owl-stage {
+  display: flex;
+  align-items: stretch;
+}
+
+.testimonial-owl-carousel .owl-item {
+  display: flex;
+  height: auto !important;
+}
+
 .testimonial-owl-carousel .testimonial-card {
   background: var(--background);
   border-radius: 24px;
   padding: 40px 35px 35px;
   margin: 10px 5px;
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
   transition: all 0.4s ease;
   position: relative;
   overflow: hidden;
@@ -1003,6 +1031,7 @@ body {
   font-size: 1.1rem;
   line-height: 1.7;
   color: #444;
+  flex-grow: 1;
   margin-bottom: 30px;
   position: relative;
   z-index: 2;
@@ -1012,21 +1041,6 @@ body {
   display: flex;
   align-items: center;
   gap: 15px;
-}
-
-.author-avatar {
-  width: 55px;
-  height: 55px;
-  border-radius: 50%;
-  overflow: hidden;
-  border: 3px solid var(--primary);
-  flex-shrink: 0;
-}
-
-.author-avatar img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
 }
 
 .testimonial-author strong {
@@ -3884,7 +3898,14 @@ body {
     radial-gradient(circle at top left, rgba(253, 1, 102, 0.08), transparent 24%),
     radial-gradient(circle at top right, rgba(3, 0, 102, 0.1), transparent 28%),
     #ffffff;
+  max-width: 100%;
+  overflow-x: hidden;
   padding-top: 44px;
+}
+
+.about-page .row,
+.about-page [class*="col-"] {
+  min-width: 0;
 }
 
 .about-page .about-section {
@@ -3922,6 +3943,8 @@ body {
   display: flex;
   align-items: center;
   gap: 0.85rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
   padding-bottom: 0.95rem;
   border-bottom: 1px solid rgba(3, 0, 102, 0.1);
   color: var(--primary);
@@ -3944,6 +3967,7 @@ body {
 
 .about-page .about-hero-visual-wrap {
   position: relative;
+  width: 100%;
   max-width: 520px;
   margin-left: auto;
   padding: 16px 0 12px 16px;
@@ -4100,6 +4124,7 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 0.55rem;
+  max-width: 100%;
   padding: 0.7rem 1rem;
   border-radius: 999px;
   background: rgba(253, 1, 102, 0.08);
@@ -4279,16 +4304,34 @@ body {
   padding-top: 4rem;
 }
 
+.about-page .about-gallery-carousel {
+  overflow: hidden;
+}
+
 .about-page .about-gallery-carousel .owl-stage-outer {
-  padding: 8px 0 14px;
+  padding: 14px 0 22px;
 }
 
 .about-page .about-gallery-card {
+  position: relative;
   overflow: hidden;
   border-radius: 28px;
   border: 1px solid rgba(3, 0, 102, 0.08);
   box-shadow: 0 18px 36px rgba(3, 0, 102, 0.08);
   background: #ffffff;
+  transform: translateY(0);
+  animation: aboutGalleryRise 0.8s ease both;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.about-page .about-gallery-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 24px 46px rgba(3, 0, 102, 0.13);
+}
+
+.about-page .about-gallery-link {
+  display: block;
+  cursor: zoom-in;
 }
 
 .about-page .about-gallery-card img {
@@ -4296,6 +4339,24 @@ body {
   height: 300px;
   object-fit: cover;
   display: block;
+  transition: transform 0.5s ease, filter 0.5s ease;
+}
+
+.about-page .about-gallery-card:hover img {
+  transform: scale(1.06);
+  filter: saturate(1.06) contrast(1.03);
+}
+
+@keyframes aboutGalleryRise {
+  from {
+    opacity: 0;
+    transform: translateY(22px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
 
 .about-page .clinic-carousel .owl-nav button {
@@ -4311,6 +4372,14 @@ body {
 .about-page .clinic-carousel .owl-nav button:hover {
   background: var(--primary) !important;
   color: #ffffff !important;
+}
+
+.about-page .clinic-carousel .owl-nav .owl-prev {
+  left: 12px;
+}
+
+.about-page .clinic-carousel .owl-nav .owl-next {
+  right: 12px;
 }
 
 @media (max-width: 1199px) {
@@ -4407,13 +4476,56 @@ body {
   }
 }
 
+@media (max-width: 575px) {
+  .about-page .about-hero-visual-wrap {
+    padding: 10px 0 0;
+  }
+
+  .about-page .about-hero-visual-wrap::before {
+    inset: 0 0 34px 0;
+  }
+
+  .about-page .about-hero-visual-wrap::after {
+    right: 10px;
+    width: 96px;
+    height: 96px;
+  }
+
+  .about-page .about-hero-visual-badge {
+    position: relative;
+    left: auto;
+    right: auto;
+    bottom: auto;
+    margin: 1rem 0 0;
+  }
+
+  .about-page .about-gallery-carousel .owl-stage-outer {
+    padding: 10px 0 18px;
+  }
+
+  .about-page .clinic-carousel .owl-nav .owl-prev {
+    left: 8px;
+  }
+
+  .about-page .clinic-carousel .owl-nav .owl-next {
+    right: 8px;
+  }
+}
+
 /* Kids Dentistry Page */
 .kids-service-page {
   background:
     radial-gradient(circle at top left, rgba(253, 1, 102, 0.08), transparent 24%),
     radial-gradient(circle at top right, rgba(3, 0, 102, 0.1), transparent 28%),
     #ffffff;
+  max-width: 100%;
+  overflow-x: hidden;
   padding-top: 44px;
+}
+
+.kids-service-page .row,
+.kids-service-page [class*="col-"] {
+  min-width: 0;
 }
 
 .kids-service-page .kids-service-section {
@@ -4457,11 +4569,16 @@ body {
   display: flex;
   align-items: flex-start;
   gap: 1rem;
+  min-width: 0;
   padding: 1rem 1.05rem;
   border-radius: 24px;
   background: #ffffff;
   border: 1px solid rgba(3, 0, 102, 0.08);
   box-shadow: 0 14px 28px rgba(3, 0, 102, 0.05);
+}
+
+.kids-service-page .kids-service-aspect > div {
+  min-width: 0;
 }
 
 .kids-service-page .kids-service-aspect-icon,
@@ -4506,6 +4623,7 @@ body {
 
 .kids-service-page .kids-service-visual-wrap {
   position: relative;
+  width: 100%;
   max-width: 520px;
   margin-left: auto;
   padding: 16px 0 126px 16px;
@@ -4673,6 +4791,9 @@ body {
   background: rgba(255, 255, 255, 0.96);
   color: var(--primary);
   font-weight: 600;
+  min-width: 0;
+  text-align: center;
+  white-space: normal;
   box-shadow: 0 16px 30px rgba(3, 0, 102, 0.12);
 }
 
@@ -4728,6 +4849,139 @@ body {
   padding: 1.4rem;
 }
 
+/* Service Gallery */
+.service-gallery-section {
+  background: #ffffff;
+}
+
+.service-gallery {
+  position: relative;
+  overflow: hidden;
+  padding: 0.75rem 0.75rem 3rem;
+}
+
+.service-gallery .owl-stage-outer {
+  background: #ffffff;
+  padding: 0.35rem 0 1rem;
+}
+
+.service-gallery .owl-stage {
+  display: flex;
+}
+
+.service-gallery .owl-item {
+  padding: 0 0.15rem;
+}
+
+.service-gallery-card {
+  overflow: hidden;
+  height: 100%;
+  border-radius: 28px;
+  background: #ffffff;
+  border: 1px solid rgba(3, 0, 102, 0.08);
+  box-shadow: 0 14px 28px rgba(3, 0, 102, 0.06);
+  transition: transform 0.28s ease, box-shadow 0.28s ease;
+}
+
+.service-gallery-link {
+  display: block;
+  cursor: zoom-in;
+}
+
+.service-gallery-card img {
+  width: 100%;
+  height: 290px;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s ease;
+}
+
+.service-gallery-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 34px rgba(3, 0, 102, 0.09);
+}
+
+.service-gallery-card:hover img {
+  transform: scale(1.04);
+}
+
+.service-gallery-card-body {
+  padding: 1.25rem;
+  background: #ffffff;
+  color: rgba(3, 0, 102, 0.74);
+}
+
+.service-gallery-card-body h3 {
+  margin: 0 0 0.45rem;
+  color: var(--primary);
+  font-size: 1.16rem;
+}
+
+.service-gallery-card-body p {
+  margin: 0;
+  color: rgba(3, 0, 102, 0.72);
+  line-height: 1.65;
+}
+
+.service-gallery .owl-nav {
+  margin: 0;
+}
+
+.service-gallery .owl-nav button {
+  position: absolute;
+  top: 140px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50% !important;
+  background: #ffffff !important;
+  color: var(--primary) !important;
+  box-shadow: 0 12px 28px rgba(3, 0, 102, 0.16);
+  transition: background 0.24s ease, color 0.24s ease, transform 0.24s ease;
+}
+
+.service-gallery .owl-nav button span {
+  display: block;
+  font-size: 2rem;
+  line-height: 0.8;
+}
+
+.service-gallery .owl-nav .owl-prev {
+  left: 10px;
+}
+
+.service-gallery .owl-nav .owl-next {
+  right: 10px;
+}
+
+.service-gallery .owl-nav button:hover {
+  background: var(--secondary) !important;
+  color: #ffffff !important;
+  transform: translateY(-2px);
+}
+
+.service-gallery .owl-dots {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  justify-content: center;
+  gap: 0.45rem;
+}
+
+.service-gallery .owl-dots .owl-dot span {
+  width: 10px;
+  height: 10px;
+  margin: 0;
+  background: rgba(3, 0, 102, 0.18);
+  transition: width 0.24s ease, background 0.24s ease;
+}
+
+.service-gallery .owl-dots .owl-dot.active span {
+  width: 28px;
+  background: var(--secondary);
+}
+
 .kids-service-page .kids-service-summary {
   position: relative;
   overflow: hidden;
@@ -4768,6 +5022,10 @@ body {
 .kids-service-page .kids-service-summary-content {
   position: relative;
   z-index: 1;
+}
+
+.kids-service-page .kids-service-summary-content {
+  min-width: 0;
 }
 
 .kids-service-page .kids-service-summary-icon {
@@ -4886,5 +5144,60 @@ body {
   .kids-service-page .kids-service-summary {
     padding: 1.35rem;
     border-radius: 26px;
+  }
+
+  .service-gallery-card img {
+    height: 260px;
+  }
+
+  .service-gallery-card-body {
+    padding: 1rem;
+  }
+
+  .service-gallery .owl-nav button {
+    top: 126px;
+  }
+
+  .service-gallery .owl-nav .owl-prev {
+    left: 8px;
+  }
+
+  .service-gallery .owl-nav .owl-next {
+    right: 8px;
+  }
+}
+
+@media (max-width: 575px) {
+  .kids-service-page .kids-service-visual-wrap {
+    padding: 10px 0 0;
+  }
+
+  .kids-service-page .kids-service-visual-wrap::before {
+    inset: 0 0 34px 0;
+  }
+
+  .kids-service-page .kids-service-visual-wrap::after {
+    right: 10px;
+    width: 96px;
+    height: 96px;
+  }
+
+  .kids-service-page .kids-service-visual-note {
+    position: relative;
+    left: auto;
+    right: auto;
+    bottom: auto;
+    margin: 1rem 0 0;
+  }
+
+  .kids-service-page .kids-service-feature-chip {
+    left: 14px;
+    right: 14px;
+    bottom: 14px;
+  }
+
+  .service-gallery {
+    padding-right: 0;
+    padding-left: 0;
   }
 }
