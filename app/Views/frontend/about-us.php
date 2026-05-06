@@ -66,7 +66,30 @@ $galleryImages = [
         'src' => 'assets/frontend/images/clinic/clinic-5.jpeg',
         'alt' => 'Dental treatment environment at Happy Family Dental Clinic',
     ],
-
+    [
+        'src' => 'assets/frontend/images/clinic/clinic-6.jpeg',
+        'alt' => 'Clinic treatment room at Happy Family Dental Clinic',
+    ],
+    [
+        'src' => 'assets/frontend/images/clinic/clinic-7.jpeg',
+        'alt' => 'Modern dental equipment at Happy Family Dental Clinic',
+    ],
+    [
+        'src' => 'assets/frontend/images/clinic/clinic-8.jpeg',
+        'alt' => 'Clean dental clinic interior at Happy Family Dental Clinic',
+    ],
+    [
+        'src' => 'assets/frontend/images/clinic/clinic-9.jpeg',
+        'alt' => 'Comfortable clinic space at Happy Family Dental Clinic',
+    ],
+    [
+        'src' => 'assets/frontend/images/clinic/clinic-10.jpeg',
+        'alt' => 'Dental care setup at Happy Family Dental Clinic',
+    ],
+    [
+        'src' => 'assets/frontend/images/clinic/clinic-11.jpeg',
+        'alt' => 'Inside Happy Family Dental Clinic',
+    ],
 ];
 ?>
 
@@ -265,11 +288,15 @@ $galleryImages = [
                 </p>
             </div>
 
-            <div class="owl-carousel clinic-carousel about-gallery-carousel">
+            <div class="owl-carousel clinic-carousel about-gallery-carousel about-gallery-lightbox">
                 <?php foreach ($galleryImages as $galleryImage): ?>
                     <div class="item">
                         <article class="about-gallery-card">
-                            <img src="<?= base_url($galleryImage['src']) ?>" alt="<?= esc($galleryImage['alt']) ?>">
+                            <a href="<?= esc(base_url($galleryImage['src'])) ?>" class="about-gallery-link"
+                                aria-label="Open clinic image">
+                                <img src="<?= esc(base_url($galleryImage['src'])) ?>"
+                                    alt="<?= esc($galleryImage['alt']) ?>" loading="lazy">
+                            </a>
                         </article>
                     </div>
                 <?php endforeach; ?>
