@@ -101,6 +101,27 @@ $familyTreatments = [
         'description' => 'Placed immediately after tooth extraction, immediate dentures help patients maintain their smile while the gums heal.',
     ],
 ];
+
+$serviceGalleryImages = [
+    [
+        'src' => 'assets/frontend/images/speciality/family-dentistry/Implant.jpeg',
+        'alt' => 'Dental implant treatment for family dentistry patients',
+        'title' => 'Dental Implants',
+        'description' => 'Stable tooth replacement planned for better chewing, appearance, and long-term comfort.',
+    ],
+    [
+        'src' => 'assets/frontend/images/speciality/family-dentistry/teeth-whitening.jpeg',
+        'alt' => 'Professional teeth whitening treatment result',
+        'title' => 'Teeth Whitening',
+        'description' => 'Comfort-focused whitening care designed to brighten smiles with natural-looking results.',
+    ],
+    [
+        'src' => 'assets/frontend/images/speciality/family-dentistry/full-mouth-rehabilitation.jpeg',
+        'alt' => 'Full mouth rehabilitation dental treatment result',
+        'title' => 'Full Mouth Rehabilitation',
+        'description' => 'Personalized restoration planning for damaged, worn, or missing teeth.',
+    ],
+];
 ?>
 
 <?= $this->section('banner') ?>
@@ -245,6 +266,13 @@ $familyTreatments = [
             </div>
         </div>
     </section>
+
+    <?= view('frontend/includes/service-gallery', [
+        'serviceGalleryKicker' => 'Treatment Gallery',
+        'serviceGalleryTitle' => 'A closer look at family dental care.',
+        'serviceGallerySubtitle' => 'Service images help patients understand restorative, whitening, and replacement care options before visiting.',
+        'serviceGalleryImages' => $serviceGalleryImages,
+    ]) ?>
 
     <section class="kids-service-section">
         <div class="container">

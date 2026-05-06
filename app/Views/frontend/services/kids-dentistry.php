@@ -76,6 +76,27 @@ $kidsTreatments = [
         'description' => 'Dental fillings and SDF treatment offer effective solutions for cavity treatment and prevention. They help restore damaged teeth or stop decay painlessly with advanced dental care options.',
     ],
 ];
+
+$serviceGalleryImages = [
+    [
+        'src' => 'assets/frontend/images/speciality/kids-dentist/root-canal-cap.jpeg',
+        'alt' => 'Pediatric root canal treatment setup for kids',
+        'title' => 'Kids Root Canal Care',
+        'description' => 'Gentle restorative care designed to protect baby teeth and keep children comfortable.',
+    ],
+    [
+        'src' => 'assets/frontend/images/speciality/kids-dentist/root-canal-cap-1.jpeg',
+        'alt' => 'Dental cap treatment for a child patient',
+        'title' => 'Caps For Baby Teeth',
+        'description' => 'Tooth-saving treatment options that restore strength, function, and confidence.',
+    ],
+    [
+        'src' => 'assets/frontend/images/speciality/kids-dentist/teeth-cleaning%20.jpeg',
+        'alt' => 'Teeth cleaning and preventive dental care for kids',
+        'title' => 'Cleaning And Prevention',
+        'description' => 'Preventive visits help children build healthy habits and reduce cavity risk early.',
+    ],
+];
 ?>
 
 <?= $this->section('banner') ?>
@@ -217,6 +238,13 @@ $kidsTreatments = [
             </div>
         </div>
     </section>
+
+    <?= view('frontend/includes/service-gallery', [
+        'serviceGalleryKicker' => 'Treatment Gallery',
+        'serviceGalleryTitle' => 'A closer look at gentle kids dental care.',
+        'serviceGallerySubtitle' => 'Real service visuals help parents understand the kind of comfortable, child-focused treatment available for young smiles.',
+        'serviceGalleryImages' => $serviceGalleryImages,
+    ]) ?>
 
     <section class="kids-service-section">
         <div class="container">

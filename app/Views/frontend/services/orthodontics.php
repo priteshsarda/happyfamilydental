@@ -81,6 +81,33 @@ $orthodonticProblems = [
         'description' => 'Orthodontics helps evaluate and improve jaw irregularities that may affect bite balance and oral function.',
     ],
 ];
+
+$serviceGalleryImages = [
+    [
+        'src' => 'assets/frontend/images/speciality/orthodontics/orthodontics-1.jpeg',
+        'alt' => 'Orthodontic consultation and braces planning at Happy Family Dental Clinic',
+        'title' => 'Orthodontic Consultation',
+        'description' => 'Treatment planning starts with a careful look at tooth position, bite balance, and smile goals.',
+    ],
+    [
+        'src' => 'assets/frontend/images/speciality/orthodontics/orthodontics-2.jpeg',
+        'alt' => 'Braces and teeth alignment treatment in progress',
+        'title' => 'Braces And Alignment Care',
+        'description' => 'Orthodontic treatment helps guide teeth into healthier positions with steady, controlled movement.',
+    ],
+    [
+        'src' => 'assets/frontend/images/speciality/orthodontics/orthodontics-3.jpeg',
+        'alt' => 'Orthodontic care focused on bite correction and smile improvement',
+        'title' => 'Bite Correction Support',
+        'description' => 'Care is designed to improve function, chewing comfort, and the way teeth meet together.',
+    ],
+    [
+        'src' => 'assets/frontend/images/speciality/orthodontics/orthodontics-4.jpeg',
+        'alt' => 'Smile alignment treatment and follow-up orthodontic care',
+        'title' => 'Healthier Smile Progress',
+        'description' => 'Regular follow-up visits help keep treatment on track toward better alignment and confidence.',
+    ],
+];
 ?>
 
 <?= $this->section('banner') ?>
@@ -225,6 +252,13 @@ $orthodonticProblems = [
             </div>
         </div>
     </section>
+
+    <?= view('frontend/includes/service-gallery', [
+        'serviceGalleryKicker' => 'Treatment Gallery',
+        'serviceGalleryTitle' => 'A closer look at orthodontic care.',
+        'serviceGallerySubtitle' => 'These treatment visuals reflect the careful planning, bite correction, and smile alignment support offered throughout orthodontic care.',
+        'serviceGalleryImages' => $serviceGalleryImages,
+    ]) ?>
 
     <section class="kids-service-section">
         <div class="container">

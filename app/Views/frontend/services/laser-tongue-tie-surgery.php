@@ -81,6 +81,40 @@ $whySpecialItems = [
         'description' => 'Our experience in tongue tie surgery helps us deliver focused, confident, and child-friendly care.',
     ],
 ];
+
+$serviceGalleryImages = [
+    [
+        'src' => 'assets/frontend/images/speciality/laser-tongue-tie-surgery/tongue-tie-1.jpeg',
+        'alt' => 'Laser tongue tie treatment consultation and assessment',
+        'title' => 'Careful Assessment',
+        'description' => 'Each visit begins with a focused evaluation to understand feeding, speech, or mobility concerns.',
+    ],
+    [
+        'src' => 'assets/frontend/images/speciality/laser-tongue-tie-surgery/tongue-tie-2.jpeg',
+        'alt' => 'Laser tongue tie release procedure setup for children',
+        'title' => 'Laser Precision',
+        'description' => 'Laser-assisted treatment supports a precise, gentle approach designed around comfort and efficiency.',
+    ],
+    [
+        'src' => 'assets/frontend/images/speciality/laser-tongue-tie-surgery/tongue-tie-3.jpeg',
+        'alt' => 'Child-friendly tongue tie surgery support at the clinic',
+        'title' => 'Child-Friendly Support',
+        'description' => 'A calm and reassuring environment helps children and parents feel more at ease during treatment.',
+    ],
+    [
+        'src' => 'assets/frontend/images/speciality/laser-tongue-tie-surgery/tongue-tie-4.jpeg',
+        'alt' => 'Tongue tie release care focused on oral movement and function',
+        'title' => 'Better Oral Function',
+        'description' => 'Treatment can help improve tongue mobility and support healthier everyday oral movement.',
+    ],
+    [
+        'src' => 'assets/frontend/images/speciality/laser-tongue-tie-surgery/tongue-tie-5.jpeg',
+        'alt' => 'Laser tongue tie surgery care for feeding and speech support',
+        'title' => 'Feeding And Speech Support',
+        'description' => 'Early care may reduce challenges related to latch, feeding comfort, and speech development.',
+    ],
+
+];
 ?>
 
 <?= $this->section('banner') ?>
@@ -227,6 +261,13 @@ $whySpecialItems = [
             </div>
         </div>
     </section>
+
+    <?= view('frontend/includes/service-gallery', [
+        'serviceGalleryKicker' => 'Treatment Gallery',
+        'serviceGalleryTitle' => 'A closer look at laser tongue tie care.',
+        'serviceGallerySubtitle' => 'Real treatment visuals highlight the gentle, precise, and child-focused approach used throughout laser tongue tie care.',
+        'serviceGalleryImages' => $serviceGalleryImages,
+    ]) ?>
 
     <section class="kids-service-section">
         <div class="container">
