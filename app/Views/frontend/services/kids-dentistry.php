@@ -56,24 +56,66 @@ $importanceItems = [
 
 $kidsTreatments = [
     [
-        'icon' => 'fa-tooth',
+        'image' => 'assets/frontend/images/speciality/kids-dentist/root-canal-treatment-kids-generated.png',
+        'imageAlt' => 'Root canal treatment for kids at Happy Family Dental Clinic',
         'title' => 'Root Canal Treatment In Kids',
         'description' => 'Kids\' root canal treatment is a reliable, child-friendly procedure that protects your child\'s oral health and development. Early treatment ensures comfort, prevents complications, and keeps your child\'s smile healthy.',
     ],
     [
-        'icon' => 'fa-teeth-open',
+        'image' => 'assets/frontend/images/speciality/kids-dentist/extraction-space-maintainer-generated.png',
+        'imageAlt' => 'Extraction and space maintainer treatment for children',
         'title' => 'Extraction And Space Maintainer',
         'description' => 'A space maintainer is a custom-made dental appliance used in children to hold the space left after a baby tooth is lost early. It helps the permanent tooth erupt in the correct position and prevents future alignment problems.',
     ],
     [
-        'icon' => 'fa-shield-heart',
+        'image' => 'assets/frontend/images/speciality/kids-dentist/fluoride-treatment-generated.png',
+        'imageAlt' => 'Fluoride treatment for kids dental protection',
         'title' => 'Fluoride Treatment',
         'description' => 'Fluoride treatment is a safe and effective way to prevent cavities and strengthen teeth in kids and adults. It offers quick, painless dental care for long-lasting oral health.',
     ],
     [
-        'icon' => 'fa-syringe',
+        'image' => 'assets/frontend/images/speciality/kids-dentist/fillings-sdf-generated.png',
+        'imageAlt' => 'Fillings and silver diamine fluoride treatment for children',
         'title' => 'Fillings And SDF',
         'description' => 'Dental fillings and SDF treatment offer effective solutions for cavity treatment and prevention. They help restore damaged teeth or stop decay painlessly with advanced dental care options.',
+    ],
+];
+
+$whySpecialItems = [
+    [
+        'icon' => 'fa-award',
+        'title' => '15+ Years Of Experience',
+        'description' => 'Experienced child dental care backed by years of treating infants, children, and growing smiles with confidence.',
+    ],
+    [
+        'icon' => 'fa-hospital',
+        'title' => 'Child-Friendly Dental Setup',
+        'description' => 'A warm and welcoming dental environment designed to help children feel safe, calm, and comfortable.',
+    ],
+    [
+        'icon' => 'fa-syringe',
+        'title' => 'Painless Injection Approach',
+        'description' => 'Gentle treatment methods are planned to reduce fear, discomfort, and anxiety during dental procedures.',
+    ],
+    [
+        'icon' => 'fa-face-laugh-beam',
+        'title' => 'Laughing Gas Support',
+        'description' => 'Nitrous oxide support helps children stay relaxed and cooperative during selected treatments.',
+    ],
+    [
+        'icon' => 'fa-puzzle-piece',
+        'title' => 'Play Area For Kids',
+        'description' => 'A playful space helps make dental visits feel friendlier and more enjoyable for young patients.',
+    ],
+    [
+        'icon' => 'fa-bed-pulse',
+        'title' => 'General Anaesthesia Support',
+        'description' => 'Advanced treatment planning is available when children need more controlled, comfortable care.',
+    ],
+    [
+        'icon' => 'fa-heart-circle-check',
+        'title' => 'Special Child Care',
+        'description' => 'Thoughtful care is available for special children who need extra patience, planning, and attention.',
     ],
 ];
 
@@ -119,10 +161,85 @@ $serviceGalleryImages = [
                 </p>
             </div>
 
+            <div class="kids-service-doctor-panel">
+                <div class="row align-items-center g-4">
+                    <div class="col-lg-5">
+                        <div class="kids-service-doctor-image">
+                            <img src="<?= base_url('assets/frontend/images/about/dr-pranil-sir.png') ?>"
+                                alt="Dr. Pranil Survashe">
+                        </div>
+                    </div>
+
+                    <div class="col-lg-7">
+                        <div class="kids-service-doctor-copy">
+                            <span class="kids-service-doctor-label">Meet Our Specialist</span>
+                            <h3 class="kids-service-doctor-name">Dr. Pranil Survashe (MDS)</h3>
+                            <p class="kids-service-doctor-role">Pedodontist | Certified laser Tongue-Tie Surgeon</p>
+                            <div class="kids-service-doctor-badges">
+                                <span>ACLS</span>
+                                <span>BLS</span>
+                                <span>PGDEMS</span>
+                            </div>
+                            <p class="kids-service-doctor-bio">
+                                Dr. Pranil Survashe is a highly skilled Pediatric Dentist and Tongue-Tie Surgeon with over 15 years of clinical experience in treating infants, children, and adolescents.
+                            </p>
+                            <div class="kids-service-doctor-highlights">
+                                <article class="kids-service-doctor-highlight">
+                                    <strong>15+ Years</strong>
+                                    <span>Hands-on pediatric dental experience</span>
+                                </article>
+                                <article class="kids-service-doctor-highlight">
+                                    <strong>Child-Focused Care</strong>
+                                    <span>Gentle treatment for infants, children, and teens</span>
+                                </article>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="kids-service-special-group kids-service-special-group-kids">
+                <div class="section-heading text-center kids-service-special-heading">
+                    <span class="section-kicker">Why We Special</span>
+                    <h2 class="section-title mb-3">Designed to make children feel safe, comfortable, and cared for.</h2>
+                    <p class="section-subtitle">
+                        From a child-friendly setup to gentle treatment methods, every detail is planned to support a happier dental experience.
+                    </p>
+                </div>
+
+                <div class="kids-service-special-badges row g-4">
+                    <?php foreach ($whySpecialItems as $item): ?>
+                        <div class="col-md-6 col-xl-4">
+                            <article class="kids-service-special-badge kids-service-special-badge-kids">
+                                <div class="kids-service-special-badge-icon">
+                                    <i class="fa-solid <?= esc($item['icon']) ?>"></i>
+                                </div>
+                                <span><?= esc($item['title']) ?></span>
+                            </article>
+                        </div>
+                    <?php endforeach; ?>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <?= view('frontend/includes/service-gallery', [
+        'serviceGalleryKicker' => 'Treatment Gallery',
+        'serviceGalleryTitle' => 'A closer look at gentle kids dental care.',
+        'serviceGallerySubtitle' => 'Real service visuals help parents understand the kind of comfortable, child-focused treatment available for young smiles.',
+        'serviceGalleryImages' => $serviceGalleryImages,
+    ]) ?>
+
+    <section class="kids-service-hero pt-0 mt-3">
+        <div class="container">
+            <div class="section-heading text-center">
+                <span class="section-kicker">Service Highlights</span>
+                <h2 class="section-title mb-3">Care designed for comfort, function, and confident smiles.</h2>
+            </div>
+
             <div class="row align-items-center g-5 mt-1">
                 <div class="col-lg-6">
                     <div class="kids-service-copy">
-
 
                         <div class="kids-service-aspects">
                             <?php foreach ($kidsAspects as $aspect): ?>
@@ -223,28 +340,26 @@ $serviceGalleryImages = [
                 </p>
             </div>
 
-            <div class="row g-4">
+            <div class="row g-4 mt-1 family-service-highlights-grid">
                 <?php foreach ($kidsTreatments as $treatment): ?>
-                    <div class="col-lg-6">
-                        <article class="kids-service-treatment-card">
-                            <div class="kids-service-treatment-icon">
-                                <i class="fa-solid <?= esc($treatment['icon']) ?>"></i>
+                    <div class="col-sm-6 col-lg-3">
+                        <article class="family-service-highlight-card kids-treatment-highlight-card">
+                            <?php if (!empty($treatment['image'])): ?>
+                                <div class="family-service-highlight-image kids-treatment-highlight-image">
+                                    <img src="<?= base_url($treatment['image']) ?>"
+                                        alt="<?= esc($treatment['imageAlt'] ?? $treatment['title']) ?>">
+                                </div>
+                            <?php endif; ?>
+                            <div class="family-service-highlight-content kids-treatment-highlight-content">
+                                <h3><?= esc($treatment['title']) ?></h3>
+                                <p><?= esc($treatment['description']) ?></p>
                             </div>
-                            <h3><?= esc($treatment['title']) ?></h3>
-                            <p><?= esc($treatment['description']) ?></p>
                         </article>
                     </div>
                 <?php endforeach; ?>
             </div>
         </div>
     </section>
-
-    <?= view('frontend/includes/service-gallery', [
-        'serviceGalleryKicker' => 'Treatment Gallery',
-        'serviceGalleryTitle' => 'A closer look at gentle kids dental care.',
-        'serviceGallerySubtitle' => 'Real service visuals help parents understand the kind of comfortable, child-focused treatment available for young smiles.',
-        'serviceGalleryImages' => $serviceGalleryImages,
-    ]) ?>
 
     <section class="kids-service-section">
         <div class="container">

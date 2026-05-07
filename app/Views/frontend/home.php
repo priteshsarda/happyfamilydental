@@ -104,15 +104,15 @@
     </div>
 </section>
 
-<section class="home-special-section py-5">
+<section class="home-special-section home-special-section-images py-5">
     <div class="container">
         <div class="home-special-shell">
             <div class="section-heading text-center">
-                <span class="section-kicker">Why We Are Special?</span>
+                <span class="section-kicker">Comfort-Focused Care</span>
                 <h2 class="section-title mb-3">Comfort-First Dental Care Under One Roof</h2>
                 <p class="section-subtitle">
-                    We focus on gentle treatment, advanced support, and specialist-led care so every visit feels safer
-                    and easier for your family.
+                    A warm, modern care experience with gentle techniques, calming support, and specialist-led treatment
+                    designed to help every visit feel easier for your family.
                 </p>
             </div>
 
@@ -120,12 +120,13 @@
                 <div class="col-lg-4 col-md-6">
                     <div class="home-special-card">
                         <div class="home-special-card-media">
-                            <span class="home-special-icon">
-                                <img src="<?= base_url('assets/frontend/images/home-special/painless-injection.png') ?>"
-                                    alt="Painless Injection icon" class="home-special-icon-image">
+                            <span class="home-special-photo">
+                                <img src="<?= base_url('assets/frontend/images/home-special/painless-injection.jpeg') ?>"
+                                    alt="Painless Injection treatment" class="home-special-photo-image">
                             </span>
                         </div>
                         <div class="home-special-content">
+                            <span class="home-special-card-label">Gentle Start</span>
                             <h5>Painless Injection</h5>
                             <p>Gentle techniques to make treatment more comfortable from the very beginning.</p>
                         </div>
@@ -134,12 +135,13 @@
                 <div class="col-lg-4 col-md-6">
                     <div class="home-special-card">
                         <div class="home-special-card-media">
-                            <span class="home-special-icon">
-                                <img src="<?= base_url('assets/frontend/images/home-special/laughing-gas.png') ?>"
-                                    alt="Laughing Gas icon" class="home-special-icon-image">
+                            <span class="home-special-photo">
+                                <img src="<?= base_url('assets/frontend/images/home-special/laughing-gas.jpeg') ?>"
+                                    alt="Laughing Gas treatment" class="home-special-photo-image">
                             </span>
                         </div>
                         <div class="home-special-content">
+                            <span class="home-special-card-label">Calm Support</span>
                             <h5>Laughing Gas</h5>
                             <p>Safe sedation support that helps anxious patients stay calm and relaxed.</p>
                         </div>
@@ -148,12 +150,13 @@
                 <div class="col-lg-4 col-md-6">
                     <div class="home-special-card">
                         <div class="home-special-card-media">
-                            <span class="home-special-icon">
-                                <img src="<?= base_url('assets/frontend/images/home-special/trained-dental-staff.png') ?>"
-                                    alt="Trained Dental Staff icon" class="home-special-icon-image">
+                            <span class="home-special-photo">
+                                <img src="<?= base_url('assets/frontend/images/home-special/trained-dental-staff.jpeg') ?>"
+                                    alt="Trained Dental Staff" class="home-special-photo-image">
                             </span>
                         </div>
                         <div class="home-special-content">
+                            <span class="home-special-card-label">Trusted Team</span>
                             <h5>Trained Dental Staff</h5>
                             <p>Supportive staff focused on hygiene, patient care, and a smooth visit experience.</p>
                         </div>
@@ -162,12 +165,13 @@
                 <div class="col-lg-4 col-md-6">
                     <div class="home-special-card">
                         <div class="home-special-card-media">
-                            <span class="home-special-icon">
-                                <img src="<?= base_url('assets/frontend/images/home-special/treatment-by-specialists.png') ?>"
-                                    alt="Treatment by Specialists icon" class="home-special-icon-image">
+                            <span class="home-special-photo">
+                                <img src="<?= base_url('assets/frontend/images/home-special/treatment-by-specialist.jpeg') ?>"
+                                    alt="Treatment by Specialists" class="home-special-photo-image">
                             </span>
                         </div>
                         <div class="home-special-content">
+                            <span class="home-special-card-label">Expert Care</span>
                             <h5>Treatment by Specialists</h5>
                             <p>Specialist-led care for precise diagnosis, planning, and better treatment outcomes.</p>
                         </div>
@@ -176,12 +180,13 @@
                 <div class="col-lg-4 col-md-6">
                     <div class="home-special-card">
                         <div class="home-special-card-media">
-                            <span class="home-special-icon">
-                                <img src="<?= base_url('assets/frontend/images/home-special/laser-dentistry.png') ?>"
-                                    alt="Laser Dentistry icon" class="home-special-icon-image">
+                            <span class="home-special-photo">
+                                <img src="<?= base_url('assets/frontend/images/home-special/laser-dentistry.jpeg') ?>"
+                                    alt="Laser Dentistry treatment" class="home-special-photo-image">
                             </span>
                         </div>
                         <div class="home-special-content">
+                            <span class="home-special-card-label">Modern Methods</span>
                             <h5>Laser Dentistry</h5>
                             <p>Modern laser-assisted care designed for comfort in selected dental procedures.</p>
                         </div>
@@ -190,12 +195,13 @@
                 <div class="col-lg-4 col-md-6">
                     <div class="home-special-card">
                         <div class="home-special-card-media">
-                            <span class="home-special-icon">
-                                <img src="<?= base_url('assets/frontend/images/home-special/general-anesthesia.png') ?>"
-                                    alt="General Anesthesia icon" class="home-special-icon-image">
+                            <span class="home-special-photo">
+                                <img src="<?= base_url('assets/frontend/images/home-special/general-anesthesia.jpeg') ?>"
+                                    alt="General Anesthesia treatment" class="home-special-photo-image">
                             </span>
                         </div>
                         <div class="home-special-content">
+                            <span class="home-special-card-label">Advanced Support</span>
                             <h5>General Anesthesia</h5>
                             <p>Advanced treatment support for complex cases and patients needing deeper care.</p>
                         </div>
@@ -206,7 +212,7 @@
     </div>
 </section>
 
-<section class="section py-5 bg-white">
+<section class="section py-5 bg-white d-none">
     <div class="container">
         <div class="section-heading text-center">
             <span class="section-kicker">Video Testimonials</span>
@@ -398,12 +404,14 @@ $buildAppointmentWhatsappLink = static function (string $phoneNumber, string $lo
     );
 };
 
+$locationSpotlightSubtitle = 'HAPPY KIDS & FAMILY DENTAL CLINIC. Orthodontics & Tongue Tie Center';
+
 $locationShowcaseItems = [
     [
         'card_class' => 'location-spotlight-card--blue',
         'location_name' => 'Kharadi',
         'badge' => 'Fountain Road, Kharadi',
-        'subtitle' => 'Children Dentist, Orthodontics & Tongue Tie Care',
+        'subtitle' => $locationSpotlightSubtitle,
         'address' => 'Gate Number 4, Clover Galleria 02, Fountain Road,  near Forest Society, EON Free Zone, Kharadi, Pune, Maharashtra 411014',
         'phone_display' => '+91 8600100430',
         'phone_link' => 'tel:+918600100430',
@@ -416,7 +424,7 @@ $locationShowcaseItems = [
         'card_class' => 'location-spotlight-card--rose',
         'location_name' => 'Hadapsar',
         'badge' => 'Hadapsar',
-        'subtitle' => 'Children Dentist, Braces & Tongue Tie Specialist',
+        'subtitle' => $locationSpotlightSubtitle,
         'address' => 'City Center, near Vaibhav Complex, Laxmi Vihar, Hadapsar, Pune, Maharashtra 411028',
         'phone_display' => '+91 8600001623',
         'phone_link' => 'tel:+918600001623',
@@ -429,7 +437,7 @@ $locationShowcaseItems = [
         'card_class' => 'location-spotlight-card--mint',
         'location_name' => 'Keshav Nagar',
         'badge' => 'Keshav Nagar, Mundhwa',
-        'subtitle' => 'Family Dental Care for Kids and Adults',
+        'subtitle' => $locationSpotlightSubtitle,
         'address' => 'Shop No. 4, GODREJ REJUVE, Ground Floor,near Renuka Mata Mandir, Keshav Nagar, Pune, Maharashtra 411036',
         'phone_display' => '+91 9766662531',
         'phone_link' => 'tel:+919766662531',

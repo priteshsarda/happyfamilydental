@@ -86,6 +86,50 @@ $(document).ready(function(){
         }
     });
 
+    $(".kids-service-inline-gallery").owlCarousel({
+        loop: true,
+        margin: 18,
+        nav: true,
+        dots: true,
+        autoplay: true,
+        autoplayTimeout: 3600,
+        autoplayHoverPause: true,
+        smartSpeed: 700,
+        responsive: {
+            0: {
+                items: 1
+            },
+            576: {
+                items: 2
+            },
+            1200: {
+                items: 4
+            }
+        }
+    });
+
+    $(".family-service-highlights-carousel").owlCarousel({
+        loop: true,
+        margin: 24,
+        nav: true,
+        dots: true,
+        autoplay: true,
+        autoplayTimeout: 6500,
+        autoplayHoverPause: true,
+        smartSpeed: 700,
+        responsive: {
+            0: {
+                items: 1
+            },
+            576: {
+                items: 2
+            },
+            1200: {
+                items: 4
+            }
+        }
+    });
+
     $('.service-gallery-lightbox').each(function () {
         if (typeof lightGallery === 'function') {
             lightGallery(this, {

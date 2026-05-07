@@ -1,8 +1,10 @@
 :root {
   --primary: #030066;
   --secondary: #fd0166;
-  --background: #ffffff;
-  --section-background: #f5fbfc;
+  --background: #ffe6f0;
+  --section-background: #ffdce9;
+  --surface-background: #fff2f7;
+  --surface-border: rgba(253, 1, 102, 0.12);
 }
 
 *,
@@ -14,11 +16,15 @@
 html {
   max-width: 100%;
   overflow-x: hidden;
+  background: var(--background);
 }
 
 body {
   font-family: "Poppins", sans-serif;
-  background: var(--background);
+  background:
+    radial-gradient(circle at top left, rgba(253, 1, 102, 0.08), transparent 24%),
+    radial-gradient(circle at bottom right, rgba(253, 185, 19, 0.1), transparent 20%),
+    linear-gradient(180deg, #fff0f6 0%, var(--background) 36%, #ffe2ed 100%);
   line-height: 1.6;
   max-width: 100%;
   overflow-x: hidden;
@@ -27,9 +33,13 @@ body {
   background-color: var(--section-background);
 }
 
+.bg-white {
+  background-color: var(--surface-background) !important;
+}
+
 /*  Header  */
 .site-header {
-  background: var(--background);
+  background: rgba(255, 251, 253, 0.94);
   backdrop-filter: blur(12px);
   padding: 5px 0;
   position: fixed;
@@ -46,6 +56,10 @@ body {
 }
 .site-logo img {
   max-height: 100px;
+}
+
+.header-appointment-btn {
+  white-space: nowrap;
 }
 
 .nav-menu {
@@ -178,6 +192,49 @@ body {
 }
 
 @media (max-width: 991px) {
+  .site-header .navbar {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: nowrap;
+  }
+
+  .site-logo {
+    flex-shrink: 0;
+  }
+
+  .site-logo img {
+    max-height: 68px;
+  }
+
+  .header-appointment-btn {
+    min-width: 0;
+    padding: 9px 14px;
+    font-size: 0.84rem;
+    line-height: 1.2;
+  }
+
+  .site-header .header-appointment-btn.d-lg-none {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 220px;
+    margin-left: auto;
+  }
+
+  .nav-toggler {
+    width: 42px;
+    flex-shrink: 0;
+    margin-left: 0;
+    padding: 0;
+  }
+
+  .navbar-collapse {
+    width: 100%;
+  }
+
   .nav-menu {
     background: var(--primary);
     padding: 25px;
@@ -200,6 +257,22 @@ body {
   }
   .nav-link.active::after {
     width: 100%;
+  }
+}
+
+@media (max-width: 575px) {
+  .header-appointment-btn {
+    max-width: 180px;
+    padding: 8px 10px;
+    font-size: 0.76rem;
+  }
+
+  .site-logo img {
+    max-height: 58px;
+  }
+
+  .nav-toggler {
+    width: 38px;
   }
 }
 
@@ -812,6 +885,65 @@ body {
   display: block;
 }
 
+.home-special-photo {
+  display: inline-block;
+  width: 118px;
+  height: 118px;
+  line-height: 0;
+  border-radius: 30px;
+  overflow: hidden;
+  box-shadow:
+    0 18px 32px rgba(3, 0, 102, 0.09),
+    0 0 0 6px rgba(253, 1, 102, 0.04);
+  border: 1px solid rgba(253, 1, 102, 0.1);
+}
+
+.home-special-photo-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.home-special-section-images .home-special-card-media {
+  margin-bottom: 22px;
+}
+
+.home-special-section-images .home-special-photo {
+  width: 100%;
+  max-width: 260px;
+  height: 200px;
+  border-radius: 28px;
+  box-shadow:
+    0 24px 42px rgba(3, 0, 102, 0.12),
+    0 0 0 8px rgba(253, 1, 102, 0.03);
+}
+
+.home-special-section-images .home-special-photo-image {
+  object-fit: cover;
+  transform: scale(1.04);
+  transition: transform 0.35s ease;
+}
+
+.home-special-section-images .home-special-card:hover .home-special-photo-image {
+  transform: scale(1.08);
+}
+
+.home-special-card-label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 10px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(253, 1, 102, 0.08);
+  color: #d12b73;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
 .home-special-content {
   max-width: 255px;
   margin: 0 auto;
@@ -1078,6 +1210,7 @@ body {
 /* Body */
 .location-body {
   padding: 20px;
+  background: var(--surface-background);
 }
 
 /* Header */
@@ -2189,12 +2322,13 @@ body {
   width: 58px;
   height: 58px;
   border-radius: 18px;
-  background: rgba(255, 255, 255, 0.16);
+  background: rgb(246, 33, 121);
   display: flex;
   align-items: center;
   justify-content: center;
+  color: #ffffff;
   font-size: 1.2rem;
-  box-shadow: 0 16px 28px rgba(0, 0, 0, 0.08);
+  box-shadow: rgba(3, 0, 102, 0.18) 0px 12px 26px;
 }
 
 .contact-hero-actions {
@@ -2390,13 +2524,13 @@ body {
   width: 64px;
   height: 64px;
   border-radius: 20px;
-  background: linear-gradient(135deg, rgba(3, 0, 102, 0.1), rgba(253, 1, 102, 0.12));
-  color: var(--primary);
+  background: rgb(246, 33, 121);
+  color: #ffffff;
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 1.25rem;
-  box-shadow: 0 14px 28px rgba(3, 0, 102, 0.08);
+  box-shadow: rgba(3, 0, 102, 0.18) 0px 12px 26px;
 }
 
 .contact-hours-card h4 {
@@ -3897,10 +4031,18 @@ body {
   background:
     radial-gradient(circle at top left, rgba(253, 1, 102, 0.08), transparent 24%),
     radial-gradient(circle at top right, rgba(3, 0, 102, 0.1), transparent 28%),
-    #ffffff;
+    var(--surface-background);
   max-width: 100%;
   overflow-x: hidden;
   padding-top: 44px;
+}
+
+.contact-page,
+.kids-service-page {
+  background:
+    radial-gradient(circle at top left, rgba(253, 1, 102, 0.08), transparent 24%),
+    radial-gradient(circle at top right, rgba(3, 0, 102, 0.1), transparent 28%),
+    var(--surface-background);
 }
 
 .about-page .row,
@@ -4213,8 +4355,8 @@ body {
   justify-content: center;
   font-size: 1.45rem;
   color: #ffffff;
-  background: linear-gradient(135deg, var(--secondary), var(--primary));
-  box-shadow: 0 14px 28px rgba(3, 0, 102, 0.16);
+  background: rgb(246, 33, 121);
+  box-shadow: rgba(3, 0, 102, 0.18) 0px 12px 26px;
 }
 
 .about-page .about-mv-card h3,
@@ -4540,6 +4682,212 @@ body {
   padding: 0 0 2.2rem;
 }
 
+.kids-service-page .laser-service-hero-credentials {
+  display: inline-flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin: 0.35rem auto 0;
+  text-align: center;
+}
+
+.kids-service-page .laser-service-hero-name {
+  display: inline-block;
+  font-size: clamp(1.2rem, 1.8vw, 1.55rem);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  color: var(--primary);
+  text-transform: uppercase;
+}
+
+.kids-service-page .laser-service-hero-role {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.4rem 0.95rem;
+  border-radius: 999px;
+  font-weight: 700;
+  color: #ffffff;
+  background: linear-gradient(135deg, var(--primary), #2d4dd7);
+  box-shadow: 0 14px 28px rgba(3, 0, 102, 0.18);
+}
+
+.kids-service-page .laser-service-hero-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.45rem 1rem;
+  border-radius: 999px;
+  font-weight: 800;
+  color: var(--secondary);
+  background: rgba(253, 1, 102, 0.1);
+  border: 1px solid rgba(253, 1, 102, 0.18);
+  box-shadow: 0 12px 24px rgba(253, 1, 102, 0.12);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.kids-service-page .kids-service-doctor-panel {
+  position: relative;
+  overflow: hidden;
+  margin: 1.75rem auto 2rem;
+  padding: 1.5rem;
+  border-radius: 36px;
+  background:
+    radial-gradient(circle at top right, rgba(255, 255, 255, 0.16), transparent 26%),
+    radial-gradient(circle at bottom left, rgba(253, 185, 19, 0.18), transparent 28%),
+    linear-gradient(135deg, #04126c 0%, #162e96 48%, #fd0166 100%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 28px 58px rgba(16, 23, 104, 0.24);
+}
+
+.kids-service-page .kids-service-doctor-panel::before {
+  content: "";
+  position: absolute;
+  width: 280px;
+  height: 280px;
+  top: -120px;
+  right: -90px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.14), transparent 68%);
+  pointer-events: none;
+}
+
+.kids-service-page .kids-service-doctor-panel::after {
+  content: "";
+  position: absolute;
+  left: -90px;
+  bottom: -110px;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(253, 185, 19, 0.18), transparent 68%);
+  pointer-events: none;
+}
+
+.kids-service-page .kids-service-doctor-image {
+  overflow: hidden;
+  position: relative;
+  z-index: 1;
+  padding: 10px;
+  border-radius: 30px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.08));
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 20px 44px rgba(3, 0, 102, 0.22);
+}
+
+.kids-service-page .kids-service-doctor-image img {
+  width: 100%;
+  aspect-ratio: 4 / 4.6;
+  object-fit: cover;
+  display: block;
+  border-radius: 22px;
+}
+
+.kids-service-page .kids-service-doctor-copy {
+  position: relative;
+  z-index: 1;
+  max-width: 680px;
+}
+
+.kids-service-page .kids-service-doctor-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.7rem 1rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.kids-service-page .kids-service-doctor-label::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #fdb913;
+}
+
+.kids-service-page .kids-service-doctor-name {
+  margin: 1rem 0 0;
+  color: #ffffff;
+  font-size: clamp(1.9rem, 3vw, 2.5rem);
+  line-height: 1.15;
+}
+
+.kids-service-page .kids-service-doctor-role {
+  margin: 0.7rem 0 0;
+  color: rgba(255, 255, 255, 0.9);
+  font-weight: 600;
+  line-height: 1.7;
+  font-size: 1.04rem;
+}
+
+.kids-service-page .kids-service-doctor-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin-top: 0.95rem;
+}
+
+.kids-service-page .kids-service-doctor-badges span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 0.65rem 1rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.92rem;
+  backdrop-filter: blur(6px);
+}
+
+.kids-service-page .kids-service-doctor-bio {
+  margin: 1rem 0 0;
+  color: rgba(255, 255, 255, 0.82);
+  line-height: 1.8;
+  max-width: 40rem;
+}
+
+.kids-service-page .kids-service-doctor-highlights {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+  margin-top: 1rem;
+}
+
+.kids-service-page .kids-service-doctor-highlight {
+  padding: 1rem 1.05rem;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 12px 28px rgba(3, 0, 102, 0.12);
+  backdrop-filter: blur(8px);
+}
+
+.kids-service-page .kids-service-doctor-highlight strong {
+  display: block;
+  color: #ffffff;
+  font-size: 1rem;
+  margin-bottom: 0.28rem;
+}
+
+.kids-service-page .kids-service-doctor-highlight span {
+  display: block;
+  color: rgba(255, 255, 255, 0.78);
+  line-height: 1.6;
+  font-size: 0.94rem;
+}
+
 .kids-service-page .kids-service-copy {
   max-width: 620px;
   animation: kidsServiceFadeUp 0.75s ease both;
@@ -4550,6 +4898,525 @@ body {
   color: rgba(3, 0, 102, 0.76);
   font-size: 1.05rem;
   line-height: 1.95;
+}
+
+.kids-service-page .kids-service-inline-gallery {
+  margin-top: 1.35rem;
+  max-width: 100%;
+  position: relative;
+  overflow: hidden;
+  padding: 0.35rem 0.35rem 2.6rem;
+}
+
+.kids-service-page .kids-service-inline-gallery-card {
+  overflow: hidden;
+  height: 100%;
+  border-radius: 24px;
+  background: #ffffff;
+  border: 1px solid rgba(3, 0, 102, 0.08);
+}
+
+.kids-service-page .kids-service-inline-gallery-card img {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+  display: block;
+}
+
+.kids-service-page .kids-service-inline-gallery-card-body {
+  padding: 1rem 1.1rem 1.15rem;
+  background: #ffffff;
+  text-align: center;
+}
+
+.kids-service-page .kids-service-inline-gallery-card-body h3 {
+  margin: 0;
+  color: var(--primary);
+  font-size: 1.08rem;
+}
+
+.kids-service-page .kids-service-inline-gallery .owl-stage-outer {
+  padding: 0.25rem 0 0.8rem;
+}
+
+.kids-service-page .kids-service-inline-gallery .owl-stage {
+  display: flex;
+}
+
+.kids-service-page .kids-service-inline-gallery .owl-item {
+  padding: 0 0.15rem;
+}
+
+.kids-service-page .kids-service-inline-gallery .owl-nav {
+  margin: 0;
+}
+
+.kids-service-page .kids-service-inline-gallery .owl-nav button {
+  position: absolute;
+  top: 112px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50% !important;
+  background: #ffffff !important;
+  color: var(--primary) !important;
+  box-shadow: 0 12px 28px rgba(3, 0, 102, 0.16);
+  transition: background 0.24s ease, color 0.24s ease, transform 0.24s ease;
+}
+
+.kids-service-page .kids-service-inline-gallery .owl-nav .owl-prev {
+  left: 0;
+}
+
+.kids-service-page .kids-service-inline-gallery .owl-nav .owl-next {
+  right: 0;
+}
+
+.kids-service-page .kids-service-inline-gallery .owl-nav button span {
+  display: block;
+  font-size: 1.8rem;
+  line-height: 0.8;
+}
+
+.kids-service-page .kids-service-inline-gallery .owl-nav button:hover {
+  background: var(--secondary) !important;
+  color: #ffffff !important;
+  transform: translateY(-2px);
+}
+
+.kids-service-page .kids-service-inline-gallery .owl-dots {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  justify-content: center;
+  gap: 0.45rem;
+}
+
+.kids-service-page .kids-service-inline-gallery .owl-dots .owl-dot span {
+  width: 10px;
+  height: 10px;
+  margin: 0;
+  background: rgba(3, 0, 102, 0.18);
+  transition: width 0.24s ease, background 0.24s ease;
+}
+
+.kids-service-page .kids-service-inline-gallery .owl-dots .owl-dot.active span {
+  width: 28px;
+  background: var(--secondary);
+}
+
+.kids-service-page .kids-service-special-group {
+  margin-top: 1.5rem;
+  padding: 2rem 2rem 2.2rem;
+  border-radius: 32px;
+  background: linear-gradient(135deg, rgba(3, 0, 102, 0.05), rgba(253, 185, 19, 0.1));
+  border: 1px solid rgba(3, 0, 102, 0.07);
+}
+
+.kids-service-page .kids-service-special-group-full {
+  margin-top: 0.25rem;
+}
+
+.kids-service-page .kids-service-special-group-kids {
+  position: relative;
+  overflow: hidden;
+  margin-top: 0;
+  margin-bottom: 2rem;
+  padding: 2.2rem;
+  background:
+    radial-gradient(circle at top left, rgba(255, 255, 255, 0.18), transparent 24%),
+    radial-gradient(circle at bottom right, rgba(253, 185, 19, 0.16), transparent 28%),
+    linear-gradient(135deg, #06186e 0%, #18349d 52%, #fd0166 100%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 28px 58px rgba(16, 23, 104, 0.2);
+}
+
+.kids-service-page .orthodontics-special-group {
+  margin-top: 0.35rem;
+}
+
+.kids-service-page .orthodontics-offer-shell {
+  position: relative;
+  overflow: hidden;
+  padding: 2rem;
+  border-radius: 34px;
+  background:
+    radial-gradient(circle at top right, rgba(255, 255, 255, 0.18), transparent 22%),
+    radial-gradient(circle at bottom left, rgba(253, 185, 19, 0.2), transparent 30%),
+    linear-gradient(135deg, #04125e 0%, #17318f 46%, #fd0166 100%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 30px 64px rgba(16, 23, 104, 0.22);
+}
+
+.kids-service-page .orthodontics-offer-shell::before,
+.kids-service-page .orthodontics-offer-shell::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.kids-service-page .orthodontics-offer-shell::before {
+  top: -90px;
+  right: -70px;
+  width: 260px;
+  height: 260px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.16), transparent 68%);
+  animation: orthodonticsOfferFloatOne 9s ease-in-out infinite;
+}
+
+.kids-service-page .orthodontics-offer-shell::after {
+  left: -90px;
+  bottom: -110px;
+  width: 280px;
+  height: 280px;
+  background: radial-gradient(circle, rgba(253, 185, 19, 0.18), transparent 70%);
+  animation: orthodonticsOfferFloatTwo 11s ease-in-out infinite;
+}
+
+.kids-service-page .orthodontics-offer-top,
+.kids-service-page .orthodontics-offer-grid,
+.kids-service-page .orthodontics-offer-footer {
+  position: relative;
+  z-index: 1;
+}
+
+.kids-service-page .orthodontics-offer-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.kids-service-page .orthodontics-offer-price {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.kids-service-page .orthodontics-offer-label {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  padding: 0.45rem 0.75rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.kids-service-page .orthodontics-offer-price strong {
+  color: #ffffff;
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1;
+  text-shadow: 0 10px 24px rgba(3, 0, 102, 0.24);
+}
+
+.kids-service-page .orthodontics-offer-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-height: 52px;
+  padding: 0.8rem 1rem;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  font-weight: 600;
+  box-shadow: 0 14px 30px rgba(3, 0, 102, 0.14);
+  animation: kidsServiceFadeUp 0.7s ease both;
+}
+
+.kids-service-page .orthodontics-offer-chip i {
+  color: #fdb913;
+}
+
+.kids-service-page .orthodontics-offer-card {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.15rem 1.2rem;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 16px 34px rgba(3, 0, 102, 0.12);
+  backdrop-filter: blur(8px);
+  transition: transform 0.28s ease, box-shadow 0.28s ease, background 0.28s ease;
+}
+
+.kids-service-page .orthodontics-offer-card:hover {
+  transform: translateY(-6px);
+  background: rgba(255, 255, 255, 0.16);
+  box-shadow: 0 22px 42px rgba(3, 0, 102, 0.18);
+}
+
+.kids-service-page .orthodontics-offer-card-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: rgb(246, 33, 121);
+  box-shadow: rgba(3, 0, 102, 0.18) 0px 12px 26px;
+  animation: kidsServiceFloat 4.8s ease-in-out infinite;
+}
+
+.kids-service-page .orthodontics-offer-card-icon i {
+  color: #ffffff;
+  font-size: 1.1rem;
+}
+
+.kids-service-page .orthodontics-offer-card h3 {
+  margin: 0;
+  color: #ffffff;
+  font-size: 1.12rem;
+  line-height: 1.45;
+}
+
+.kids-service-page .orthodontics-offer-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin-top: 1.5rem;
+}
+
+.kids-service-page .orthodontics-offer-highlight {
+  position: relative;
+  z-index: 1;
+  margin-top: 1.4rem;
+  padding: 1.35rem 1.4rem;
+  border-radius: 26px;
+  background: linear-gradient(135deg, rgba(253, 185, 19, 0.2), rgba(255, 255, 255, 0.16));
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 20px 38px rgba(3, 0, 102, 0.14);
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 1rem;
+  text-align: center;
+}
+
+.kids-service-page .orthodontics-offer-highlight-copy {
+  min-width: 0;
+}
+
+.kids-service-page .orthodontics-offer-highlight-side {
+  width: 72px;
+  height: 72px;
+  border-radius: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 16px 32px rgba(3, 0, 102, 0.12);
+  backdrop-filter: blur(8px);
+}
+
+.kids-service-page .orthodontics-offer-highlight-side i {
+  color: #ffffff;
+  font-size: 1.75rem;
+  text-shadow: 0 10px 20px rgba(3, 0, 102, 0.18);
+}
+
+.kids-service-page .orthodontics-offer-highlight-side-left {
+  animation: kidsServiceFloat 4.2s ease-in-out infinite;
+}
+
+.kids-service-page .orthodontics-offer-highlight-side-right {
+  animation: kidsServiceFloat 5s ease-in-out infinite;
+}
+
+.kids-service-page .orthodontics-offer-highlight-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.75rem;
+  padding: 0.42rem 0.85rem;
+  border-radius: 999px;
+  background: rgb(246, 33, 121);
+  color: #ffffff;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  box-shadow: rgba(3, 0, 102, 0.18) 0px 12px 26px;
+}
+
+.kids-service-page .orthodontics-offer-highlight strong {
+  display: block;
+  color: #ffffff;
+  font-size: clamp(1.45rem, 2.8vw, 2.1rem);
+  line-height: 1.2;
+}
+
+.kids-service-page .orthodontics-offer-highlight p {
+  margin: 0.45rem 0 0;
+  color: rgba(255, 255, 255, 0.94);
+  font-size: 1.02rem;
+  font-weight: 600;
+}
+
+.kids-service-page .orthodontics-offer-footer span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 42px;
+  padding: 0.65rem 1rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: rgba(255, 255, 255, 0.94);
+  font-weight: 600;
+}
+
+@media (max-width: 767px) {
+  .kids-service-page .orthodontics-offer-highlight {
+    grid-template-columns: 1fr;
+  }
+
+  .kids-service-page .orthodontics-offer-highlight-side {
+    margin: 0 auto;
+    width: 60px;
+    height: 60px;
+    border-radius: 20px;
+  }
+}
+
+@keyframes orthodonticsOfferFloatOne {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-10px, 14px, 0) scale(1.05);
+  }
+}
+
+@keyframes orthodonticsOfferFloatTwo {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(12px, -12px, 0) scale(1.04);
+  }
+}
+
+.kids-service-page .kids-service-special-group-kids::before,
+.kids-service-page .kids-service-special-group-kids::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.kids-service-page .kids-service-special-group-kids::before {
+  top: -80px;
+  right: -70px;
+  width: 220px;
+  height: 220px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.14), transparent 68%);
+}
+
+.kids-service-page .kids-service-special-group-kids::after {
+  left: -70px;
+  bottom: -90px;
+  width: 240px;
+  height: 240px;
+  background: radial-gradient(circle, rgba(253, 185, 19, 0.16), transparent 68%);
+}
+
+.kids-service-page .kids-service-special-heading {
+  margin-bottom: 1.4rem;
+  text-align: center;
+}
+
+.kids-service-page .kids-service-special-heading .section-kicker {
+  justify-content: center;
+  margin-bottom: 0;
+}
+
+.kids-service-page .kids-service-special-group-kids .kids-service-special-heading,
+.kids-service-page .kids-service-special-group-kids .kids-service-special-badges {
+  position: relative;
+  z-index: 1;
+}
+
+.kids-service-page .kids-service-special-group-kids .section-kicker,
+.kids-service-page .kids-service-special-group-kids .section-title,
+.kids-service-page .kids-service-special-group-kids .section-subtitle {
+  color: #ffffff;
+}
+
+.kids-service-page .kids-service-special-group-kids .section-kicker::before {
+  /* background: rgba(255, 255, 255, 0.92); */
+}
+
+.kids-service-page .kids-service-special-badges {
+  align-items: stretch;
+}
+
+.kids-service-page .kids-service-special-badge {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 1.15rem 1.2rem;
+  border-radius: 24px;
+  background: #ffffff;
+  border: 1px solid rgba(3, 0, 102, 0.1);
+  box-shadow: 0 16px 32px rgba(3, 0, 102, 0.06);
+  color: var(--primary);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.kids-service-page .kids-service-special-badge span {
+  color: var(--primary);
+  font-size: 1.18rem;
+  line-height: 1.45;
+}
+
+.kids-service-page .kids-service-special-badge-kids {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.1));
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 16px 34px rgba(3, 0, 102, 0.14);
+  backdrop-filter: blur(8px);
+}
+
+.kids-service-page .kids-service-special-badge-kids span {
+  color: #ffffff;
+}
+
+.kids-service-page .kids-service-special-group-kids .kids-service-special-badge-icon {
+  background: #f62179;
+  box-shadow: 0 12px 26px rgba(3, 0, 102, 0.18);
+}
+
+.kids-service-page .kids-service-special-badge-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgb(246, 33, 121);
+  box-shadow: rgba(3, 0, 102, 0.18) 0px 12px 26px;
+  flex-shrink: 0;
+}
+
+.kids-service-page .kids-service-special-badge i {
+  color: #ffffff;
+  font-size: 1.15rem;
 }
 
 .kids-service-page .kids-service-aspects {
@@ -4563,6 +5430,12 @@ body {
   position: sticky;
   top: 210px;
   align-self: flex-start;
+}
+
+@media (min-width: 992px) {
+  .kids-service-page .kids-service-copy {
+    max-width: 100%;
+  }
 }
 
 .kids-service-page .kids-service-aspect {
@@ -4581,6 +5454,139 @@ body {
   min-width: 0;
 }
 
+.kids-service-page .kids-service-aspect-image {
+  width: 86px;
+  height: 86px;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: 22px;
+  border: 1px solid rgba(3, 0, 102, 0.08);
+  box-shadow: 0 14px 28px rgba(3, 0, 102, 0.1);
+}
+
+.kids-service-page .kids-service-aspect-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.kids-service-page .family-service-highlight-card {
+  height: 100%;
+  overflow: hidden;
+  border-radius: 28px;
+  background: #ffffff;
+  border: 1px solid rgba(3, 0, 102, 0.08);
+  box-shadow: none;
+  transition: transform 0.28s ease, border-color 0.28s ease;
+}
+
+.kids-service-page .family-service-highlight-card:hover {
+  transform: translateY(-6px);
+  box-shadow: none;
+  border-color: rgba(253, 1, 102, 0.18);
+}
+
+.kids-service-page .family-service-highlight-image {
+  height: 220px;
+  overflow: hidden;
+}
+
+.kids-service-page .family-service-highlight-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.kids-service-page .family-service-highlight-content {
+  padding: 1.2rem 1.2rem 1.35rem;
+}
+
+.kids-service-page .family-service-highlight-content h3 {
+  margin: 0 0 0.55rem;
+  color: var(--primary);
+  font-size: 1.1rem;
+}
+
+.kids-service-page .family-service-highlight-content p {
+  margin: 0;
+  color: rgba(3, 0, 102, 0.72);
+  line-height: 1.7;
+}
+
+.kids-service-page .family-service-highlights-carousel {
+  position: relative;
+  padding: 0.5rem 0.75rem 1.75rem;
+}
+
+.kids-service-page .family-service-highlights-carousel .owl-stage {
+  display: flex;
+}
+
+.kids-service-page .family-service-highlights-carousel .owl-item {
+  padding: 0 0.2rem;
+}
+
+.kids-service-page .family-service-highlights-item {
+  height: 100%;
+}
+
+.kids-service-page .family-service-highlights-carousel .owl-nav {
+  margin: 0;
+}
+
+.kids-service-page .family-service-highlights-carousel .owl-nav button {
+  position: absolute;
+  top: 140px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50% !important;
+  background: #ffffff !important;
+  color: var(--primary) !important;
+  box-shadow: none;
+  transition: transform 0.25s ease;
+  border: 1px solid rgba(3, 0, 102, 0.08);
+}
+
+.kids-service-page .family-service-highlights-carousel .owl-nav .owl-prev {
+  left: -10px;
+}
+
+.kids-service-page .family-service-highlights-carousel .owl-nav .owl-next {
+  right: -10px;
+}
+
+.kids-service-page .family-service-highlights-carousel .owl-nav button:hover {
+  transform: translateY(-2px);
+  box-shadow: none;
+}
+
+.kids-service-page .family-service-highlights-carousel .owl-nav button span {
+  font-size: 1.45rem;
+  line-height: 1;
+}
+
+.kids-service-page .family-service-highlights-carousel .owl-dots {
+  margin-top: 0.75rem;
+  text-align: center;
+}
+
+.kids-service-page .family-importance-section {
+  padding-top: 0.75rem !important;
+}
+
+.kids-service-page .family-service-highlights-carousel .owl-dots .owl-dot span {
+  width: 10px;
+  height: 10px;
+  margin: 0 5px;
+  background: rgba(3, 0, 102, 0.16);
+}
+
+.kids-service-page .family-service-highlights-carousel .owl-dots .owl-dot.active span {
+  background: var(--secondary);
+}
+
 .kids-service-page .kids-service-aspect-icon,
 .kids-service-page .kids-service-benefit-icon,
 .kids-service-page .kids-service-treatment-icon,
@@ -4593,8 +5599,8 @@ body {
   align-items: center;
   justify-content: center;
   color: #ffffff;
-  background: linear-gradient(135deg, var(--secondary), var(--primary));
-  box-shadow: 0 14px 28px rgba(3, 0, 102, 0.16);
+  background: rgb(246, 33, 121);
+  box-shadow: rgba(3, 0, 102, 0.18) 0px 12px 26px;
 }
 
 .kids-service-page .kids-service-aspect-icon i,
@@ -4845,13 +5851,52 @@ body {
   line-height: 1.78;
 }
 
+.kids-service-page .kids-service-treatment-image {
+  overflow: hidden;
+  border-radius: 22px;
+  margin-bottom: 1rem;
+  aspect-ratio: 16 / 10;
+  box-shadow: 0 16px 32px rgba(3, 0, 102, 0.12);
+}
+
+.kids-service-page .kids-service-treatment-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.kids-service-page .kids-service-treatment-card .kids-service-treatment-image + h3 {
+  margin-top: 0;
+}
+
 .kids-service-page .kids-service-treatment-card {
   padding: 1.4rem;
 }
 
+.kids-service-page .kids-treatment-highlight-card {
+  border-radius: 28px;
+}
+
+.kids-service-page .kids-treatment-highlight-image {
+  height: 220px;
+}
+
+.kids-service-page .kids-treatment-highlight-content {
+  padding: 1.2rem 1.2rem 1.35rem;
+}
+
+@media (min-width: 992px) {
+  .kids-service-page .col-lg-1-5 {
+    flex: 0 0 20%;
+    max-width: 20%;
+  }
+}
+
 /* Service Gallery */
 .service-gallery-section {
-  background: #ffffff;
+  background: var(--surface-background);
+  margin-top: 2.5rem;
 }
 
 .service-gallery {
@@ -4861,7 +5906,7 @@ body {
 }
 
 .service-gallery .owl-stage-outer {
-  background: #ffffff;
+  background: var(--surface-background);
   padding: 0.35rem 0 1rem;
 }
 
@@ -5059,6 +6104,10 @@ body {
     padding-top: 0;
   }
 
+  .kids-service-page .kids-service-doctor-panel {
+    padding: 1.15rem;
+  }
+
   .kids-service-page .kids-service-panel {
     padding: 2rem;
     border-radius: 30px;
@@ -5078,6 +6127,10 @@ body {
     flex-direction: column;
     align-items: flex-start;
   }
+
+  .kids-service-page .kids-service-special-group-kids {
+    padding: 1.7rem;
+  }
 }
 
 @media (max-width: 767px) {
@@ -5091,6 +6144,29 @@ body {
 
   .kids-service-page .kids-service-hero {
     padding-bottom: 2rem;
+  }
+
+  .kids-service-page .kids-service-doctor-panel {
+    margin: 1.5rem 0 2rem;
+    padding: 1rem;
+    border-radius: 26px;
+  }
+
+  .kids-service-page .kids-service-doctor-image {
+    border-radius: 24px;
+  }
+
+  .kids-service-page .kids-service-doctor-image img {
+    border-radius: 18px;
+  }
+
+  .kids-service-page .kids-service-special-group-kids {
+    padding: 1.35rem;
+    border-radius: 26px;
+  }
+
+  .kids-service-page .kids-service-doctor-highlights {
+    grid-template-columns: 1fr;
   }
 
   .kids-service-page .kids-service-panel {

@@ -10,27 +10,32 @@ $internalBreadcrumbs = [
 
 $familyAspects = [
     [
-        'icon' => 'fa-tooth',
+        'image' => 'assets/frontend/images/speciality/family-dentistry/cleaning-scaling-generated.png',
+        'alt' => 'Cleaning and scaling treatment for family dentistry patients',
         'title' => 'Cleaning and scaling',
         'description' => 'Professional cleaning removes plaque, tartar, and stains from the teeth and below the gum line.',
     ],
     [
-        'icon' => 'fa-heart-pulse',
-        'title' => 'Root canal treatment',
+        'image' => 'assets/frontend/images/speciality/family-dentistry/root-canal-generated.png',
+        'alt' => 'Laser-assisted root canal treatment in family dentistry',
+        'title' => 'Laser-Assisted Root Canal Treatment',
         'description' => 'Advanced, laser-assisted adult root canal care helps treat infection with minimal discomfort and smoother recovery.',
     ],
     [
-        'icon' => 'fa-screwdriver-wrench',
+        'image' => 'assets/frontend/images/speciality/family-dentistry/dental-implants-generated.png',
+        'alt' => 'Dental implant treatment for family dentistry',
         'title' => 'Dental implants',
         'description' => 'Titanium implants provide a stable, natural-looking replacement option that restores both function and aesthetics.',
     ],
     [
-        'icon' => 'fa-star',
+        'image' => 'assets/frontend/images/speciality/family-dentistry/teeth-whitening-generated.png',
+        'alt' => 'Teeth whitening service in family dentistry',
         'title' => 'Teeth whitening',
         'description' => 'Professional whitening brightens smiles with long-lasting results and a comfort-focused approach.',
     ],
     [
-        'icon' => 'fa-teeth-open',
+        'image' => 'assets/frontend/images/speciality/family-dentistry/full-mouth-rehab-generated.png',
+        'alt' => 'Full mouth rehabilitation treatment for family dentistry',
         'title' => 'Full mouth rehabilitation',
         'description' => 'Comprehensive treatment planning helps rebuild worn, damaged, or missing teeth for better oral health and confidence.',
     ],
@@ -54,6 +59,33 @@ $importanceItems = [
     ],
 ];
 
+$whySpecialItems = [
+    [
+        'icon' => 'fa-heart-pulse',
+        'title' => 'Laser-Assisted Root Canal Treatment',
+    ],
+    [
+        'icon' => 'fa-user-doctor',
+        'title' => 'Treatment By Specialists Only',
+    ],
+    [
+        'icon' => 'fa-syringe',
+        'title' => 'Painless Injection Technique',
+    ],
+    [
+        'icon' => 'fa-clipboard-list',
+        'title' => 'Customized Treatment Plan',
+    ],
+    [
+        'icon' => 'fa-star',
+        'title' => 'India\'s Best Blanc-One Teeth Whitening',
+    ],
+    [
+        'icon' => 'fa-code-branch',
+        'title' => 'Multiple Branches For Easy Accessibility',
+    ],
+];
+
 $familyTreatments = [
     [
         'icon' => 'fa-teeth',
@@ -62,7 +94,7 @@ $familyTreatments = [
     ],
     [
         'icon' => 'fa-heart-pulse',
-        'title' => 'Root Canal Treatment',
+        'title' => 'Laser-Assisted Root Canal Treatment',
         'description' => 'Get safe and effective root canal treatment in adults. We offer advanced laser-assisted root canal treatment designed for faster healing, minimal discomfort, and a more comfortable recovery experience.',
     ],
     [
@@ -144,44 +176,35 @@ $serviceGalleryImages = [
                 </p>
             </div>
 
-            <div class="row align-items-center g-5 mt-1">
-                <div class="col-lg-6">
+            <div class="row g-4 mt-1">
+                <div class="col-12">
                     <div class="kids-service-copy">
                         <p class="kids-service-lead">
                             Family dentistry brings together preventive care, restorative treatment, and smile-enhancing
                             solutions for patients who want stronger teeth, healthier gums, and comfortable long-term care.
                         </p>
-
-                        <div class="kids-service-aspects">
-                            <?php foreach ($familyAspects as $aspect): ?>
-                                <article class="kids-service-aspect">
-                                    <div class="kids-service-aspect-icon">
-                                        <i class="fa-solid <?= esc($aspect['icon']) ?>"></i>
-                                    </div>
-                                    <div>
-                                        <h3><?= esc($aspect['title']) ?></h3>
-                                        <p><?= esc($aspect['description']) ?></p>
-                                    </div>
-                                </article>
-                            <?php endforeach; ?>
-                        </div>
                     </div>
                 </div>
+            </div>
 
-                <div class="col-lg-6">
-                    <div class="kids-service-visual-wrap">
-                        <div class="kids-service-visual">
-                            <img src="<?= base_url('assets/frontend/images/speciality/family-dentistry/family-dentistry.webp') ?>"
-                                alt="Family dentistry care at Happy Family Dental Clinic">
+            <div class="row align-items-start g-5 mt-1">
+                <div class="col-12">
+                    <div class="kids-service-special-group kids-service-special-group-kids">
+                        <div class="section-heading text-center kids-service-special-heading">
+                            <span class="section-kicker">Why We Are Special</span>
                         </div>
 
-                        <div class="kids-service-visual-note">
-                            <img src="<?= base_url('assets/frontend/images/speciality/family-.png') ?>"
-                                alt="Family Dentistry badge">
-                            <div>
-                                <strong>Care for function and confidence</strong>
-                                <span>From routine cleaning to full smile restoration, treatment is planned for comfort, stability, and lasting results.</span>
-                            </div>
+                        <div class="kids-service-special-badges row g-4">
+                            <?php foreach ($whySpecialItems as $item): ?>
+                                <div class="col-md-6 col-xl-4">
+                                    <article class="kids-service-special-badge kids-service-special-badge-kids">
+                                        <div class="kids-service-special-badge-icon">
+                                            <i class="fa-solid <?= esc($item['icon']) ?>"></i>
+                                        </div>
+                                        <span><?= esc($item['title']) ?></span>
+                                    </article>
+                                </div>
+                            <?php endforeach; ?>
                         </div>
                     </div>
                 </div>
@@ -189,7 +212,40 @@ $serviceGalleryImages = [
         </div>
     </section>
 
-    <section class="kids-service-section">
+    <?= view('frontend/includes/service-gallery', [
+        'serviceGalleryKicker' => 'Treatment Gallery',
+        'serviceGalleryTitle' => 'A closer look at family dental care.',
+        'serviceGallerySubtitle' => 'Service images help patients understand restorative, whitening, and replacement care options before visiting.',
+        'serviceGalleryImages' => $serviceGalleryImages,
+    ]) ?>
+
+    <section class="kids-service-hero pt-0 mt-3">
+        <div class="container">
+            <div class="section-heading text-center">
+                <span class="section-kicker">Service Highlights</span>
+                <h2 class="section-title mb-3">Care designed for comfort, function, and confident smiles.</h2>
+            </div>
+
+            <div class="family-service-highlights-grid family-service-highlights-carousel owl-carousel mt-1">
+                <?php foreach ($familyAspects as $aspect): ?>
+                    <div class="item family-service-highlights-item">
+                        <article class="family-service-highlight-card">
+                            <div class="family-service-highlight-image">
+                                <img src="<?= base_url($aspect['image']) ?>"
+                                    alt="<?= esc($aspect['alt']) ?>">
+                            </div>
+                            <div class="family-service-highlight-content">
+                                <h3><?= esc($aspect['title']) ?></h3>
+                                <p><?= esc($aspect['description']) ?></p>
+                            </div>
+                        </article>
+                    </div>
+                <?php endforeach; ?>
+            </div>
+        </div>
+    </section>
+
+    <section class="kids-service-section pt-0 family-importance-section">
         <div class="container">
             <div class="kids-service-panel">
                 <div class="row align-items-center g-5">
@@ -266,13 +322,6 @@ $serviceGalleryImages = [
             </div>
         </div>
     </section>
-
-    <?= view('frontend/includes/service-gallery', [
-        'serviceGalleryKicker' => 'Treatment Gallery',
-        'serviceGalleryTitle' => 'A closer look at family dental care.',
-        'serviceGallerySubtitle' => 'Service images help patients understand restorative, whitening, and replacement care options before visiting.',
-        'serviceGalleryImages' => $serviceGalleryImages,
-    ]) ?>
 
     <section class="kids-service-section">
         <div class="container">

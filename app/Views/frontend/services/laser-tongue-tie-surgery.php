@@ -56,29 +56,44 @@ $importanceItems = [
 
 $whySpecialItems = [
     [
-        'icon' => 'fa-syringe',
-        'title' => 'Painless Injection',
-        'description' => 'We focus on a gentle treatment experience designed to keep children more comfortable from the very beginning.',
-    ],
-    [
         'icon' => 'fa-wand-magic-sparkles',
-        'title' => 'Laser Tongue Tie Release Surgery',
-        'description' => 'Laser-assisted treatment offers a precise and effective approach for tongue tie release.',
-    ],
-    [
-        'icon' => 'fa-face-smile',
-        'title' => 'Laughing Gas Support',
-        'description' => 'We use laughing gas when needed to help children stay calm and relaxed during the procedure.',
-    ],
-    [
-        'icon' => 'fa-user-nurse',
-        'title' => 'Trained Staff To Handle Kids',
-        'description' => 'Our team is experienced in guiding children and parents through treatment with reassurance and care.',
+        'title' => 'Laser Surgery - World\'s Best Triple Wavelength Diode Laser',
+        'description' => 'Advanced laser technology supports precise tongue tie treatment with a gentle and efficient approach.',
     ],
     [
         'icon' => 'fa-award',
-        'title' => '15 Years Of Experience',
-        'description' => 'Our experience in tongue tie surgery helps us deliver focused, confident, and child-friendly care.',
+        'title' => '15+ Years Of Experience',
+        'description' => 'Years of focused clinical experience support confident care and a smoother treatment journey for families.',
+    ],
+    [
+        'icon' => 'fa-droplet',
+        'title' => 'Blood Less Surgery',
+        'description' => 'Laser-assisted treatment is designed to reduce bleeding and make the procedure more comfortable.',
+    ],
+    [
+        'icon' => 'fa-scissors',
+        'title' => 'Stitch Less Surgery',
+        'description' => 'The procedure is planned to be minimally invasive and often avoids the need for stitches.',
+    ],
+    [
+        'icon' => 'fa-heart-pulse',
+        'title' => 'Faster Wound Healing',
+        'description' => 'Laser treatment can support cleaner tissue response and a quicker recovery experience.',
+    ],
+    [
+        'icon' => 'fa-face-smile',
+        'title' => 'Painless',
+        'description' => 'We focus on making treatment as gentle and comfortable as possible for children and parents.',
+    ],
+    [
+        'icon' => 'fa-shield-virus',
+        'title' => 'No Infection',
+        'description' => 'A precise laser-based approach helps support a cleaner treatment field and lower infection risk.',
+    ],
+    [
+        'icon' => 'fa-user-nurse',
+        'title' => 'Trained Staff',
+        'description' => 'Our trained team supports children and families with calm guidance before, during, and after treatment.',
     ],
 ];
 
@@ -113,6 +128,36 @@ $serviceGalleryImages = [
         'title' => 'Feeding And Speech Support',
         'description' => 'Early care may reduce challenges related to latch, feeding comfort, and speech development.',
     ],
+    [
+        'src' => 'assets/frontend/images/speciality/laser-tongue-tie-surgery/tongue-tie-6.jpeg',
+        'alt' => 'Laser tongue tie treatment image six',
+        'title' => 'Comfort-Focused Care',
+        'description' => 'Every step of treatment is planned to keep children comfortable and families reassured.',
+    ],
+    [
+        'src' => 'assets/frontend/images/speciality/laser-tongue-tie-surgery/tongue-tie-7.jpeg',
+        'alt' => 'Laser tongue tie treatment image seven',
+        'title' => 'Gentle Laser Procedure',
+        'description' => 'Laser-assisted care supports a precise and minimally invasive treatment experience.',
+    ],
+    [
+        'src' => 'assets/frontend/images/speciality/laser-tongue-tie-surgery/tongue-tie-8.jpeg',
+        'alt' => 'Laser tongue tie treatment image eight',
+        'title' => 'Family-Friendly Support',
+        'description' => 'Our team guides parents and children with calm communication throughout the visit.',
+    ],
+    [
+        'src' => 'assets/frontend/images/speciality/laser-tongue-tie-surgery/tongue-tie-9.jpeg',
+        'alt' => 'Laser tongue tie treatment image nine',
+        'title' => 'Better Mobility Support',
+        'description' => 'Treatment is focused on improving tongue movement for feeding, speech, and oral development.',
+    ],
+    [
+        'src' => 'assets/frontend/images/speciality/laser-tongue-tie-surgery/tongue-tie-10.jpeg',
+        'alt' => 'Laser tongue tie treatment image ten',
+        'title' => 'Healing With Confidence',
+        'description' => 'Care planning is designed to support smoother recovery and better everyday function after treatment.',
+    ],
 
 ];
 ?>
@@ -132,20 +177,67 @@ $serviceGalleryImages = [
             <div class="section-heading text-center">
                 <span class="section-kicker">Service</span>
                 <h2 class="section-title mb-3">Laser Tongue Tie Surgery</h2>
-                <p class="section-subtitle">
-                    Tongue tie and lip tie happen when the connecting tissue is too tight or short, restricting normal movement and affecting daily function.
-                </p>
+                <div class="section-subtitle laser-service-hero-credentials">
+                    <strong class="laser-service-hero-name">Dr. PRANIL Survashe</strong>
+                    <span class="laser-service-hero-role">Certified Laser Tongue Tie Specialist</span>
+                    <span class="laser-service-hero-badge">Best Tongue Tie Center in India</span>
+                </div>
             </div>
 
-            <div class="row align-items-center g-5 mt-1">
-                <div class="col-lg-6">
+            <div class="row g-4 mt-1">
+                <div class="col-12">
                     <div class="kids-service-copy">
                         <p class="kids-service-lead">
                             Treatment is often recommended because tongue tie or lip tie can interfere with essential
                             functions like feeding, speech, and oral development. Early care can make everyday movement
                             more comfortable and support healthier growth.
                         </p>
+                    </div>
+                </div>
+            </div>
 
+            <div class="row align-items-start g-5 mt-1">
+                <div class="col-12">
+                    <div class="kids-service-special-group kids-service-special-group-kids">
+                        <div class="section-heading text-center kids-service-special-heading">
+                            <span class="section-kicker">Why We Are Best</span>
+                        </div>
+
+                        <div class="kids-service-special-badges row g-4">
+                            <?php foreach ($whySpecialItems as $item): ?>
+                                <div class="col-md-6 col-xl-4">
+                                    <article class="kids-service-special-badge kids-service-special-badge-kids">
+                                        <div class="kids-service-special-badge-icon">
+                                            <i class="fa-solid <?= esc($item['icon']) ?>"></i>
+                                        </div>
+                                        <span><?= esc($item['title']) ?></span>
+                                    </article>
+                                </div>
+                            <?php endforeach; ?>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <?= view('frontend/includes/service-gallery', [
+        'serviceGalleryKicker' => 'Treatment Gallery',
+        'serviceGalleryTitle' => 'A closer look at laser tongue tie care.',
+        'serviceGallerySubtitle' => 'Real treatment visuals highlight the gentle, precise, and child-focused approach used throughout laser tongue tie care.',
+        'serviceGalleryImages' => $serviceGalleryImages,
+    ]) ?>
+
+    <section class="kids-service-hero pt-0 mt-3">
+        <div class="container">
+            <div class="section-heading text-center">
+                <span class="section-kicker">Service Highlights</span>
+                <h2 class="section-title mb-3">Care designed for comfort, function, and confident smiles.</h2>
+            </div>
+
+            <div class="row align-items-start g-5 mt-1">
+                <div class="col-lg-6">
+                    <div class="kids-service-copy">
                         <div class="kids-service-aspects">
                             <?php foreach ($tongueTieAspects as $aspect): ?>
                                 <article class="kids-service-aspect">
@@ -235,39 +327,121 @@ $serviceGalleryImages = [
         </div>
     </section>
 
-    <section class="kids-service-section kids-service-section-soft">
+    <section class="section py-5 bg-white">
         <div class="container">
             <div class="section-heading text-center">
-                <span class="section-kicker">Why We Are Special</span>
-                <h2 class="section-title mb-3">Focused tongue tie care designed around comfort, precision, and child-friendly support.</h2>
-                <p class="section-subtitle">
-                    Our approach combines gentle treatment, laser technology, and experienced pediatric-friendly care
-                    to help children and families feel more comfortable throughout the process.
-                </p>
+                <span class="section-kicker">Video Testimonials</span>
+                <h2 class="section-title mb-3">Patient Speaks</h2>
+                <p class="section-subtitle">Watch short patient stories and treatment experiences from families who visited
+                    our clinic.</p>
             </div>
-
-            <div class="row g-4">
-                <?php foreach ($whySpecialItems as $item): ?>
-                    <div class="col-lg-6">
-                        <article class="kids-service-treatment-card">
-                            <div class="kids-service-treatment-icon">
-                                <i class="fa-solid <?= esc($item['icon']) ?>"></i>
-                            </div>
-                            <h3><?= esc($item['title']) ?></h3>
-                            <p><?= esc($item['description']) ?></p>
-                        </article>
+            <div class="owl-carousel patient-carousel">
+                <div class="patient-card">
+                    <div class="testi_video_wrapper">
+                        <img loading="lazy"
+                            src="<?= base_url('assets/frontend/images/patients-speaks/Y-sXVAsYSTw-SD.jpg') ?>"
+                            alt="patients-speak" class="video-thumbnail" data-video="Y-sXVAsYSTw">
+                        <div class="play-btn" data-video="Y-sXVAsYSTw">
+                            <i class="fas fa-play"></i>
+                        </div>
                     </div>
-                <?php endforeach; ?>
+                </div>
+                <div class="patient-card">
+                    <div class="testi_video_wrapper">
+                        <img loading="lazy"
+                            src="<?= base_url('assets/frontend/images/patients-speaks/jhNGXIvicJk-SD.jpg') ?>"
+                            alt="patients-speak" class="video-thumbnail" data-video="jhNGXIvicJk">
+                        <div class="play-btn" data-video="jhNGXIvicJk">
+                            <i class="fas fa-play"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="patient-card">
+                    <div class="testi_video_wrapper">
+                        <img loading="lazy"
+                            src="<?= base_url('assets/frontend/images/patients-speaks/wfRRVK86du0-SD.jpg') ?>"
+                            alt="patients-speak" class="video-thumbnail" data-video="wfRRVK86du0">
+                        <div class="play-btn" data-video="wfRRVK86du0">
+                            <i class="fas fa-play"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="patient-card">
+                    <div class="testi_video_wrapper">
+                        <img loading="lazy"
+                            src="<?= base_url('assets/frontend/images/patients-speaks/00XHi6HGuFw-SD.jpg') ?>"
+                            alt="patients-speak" class="video-thumbnail" data-video="00XHi6HGuFw">
+                        <div class="play-btn" data-video="00XHi6HGuFw">
+                            <i class="fas fa-play"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="patient-card">
+                    <div class="testi_video_wrapper">
+                        <img loading="lazy"
+                            src="<?= base_url('assets/frontend/images/patients-speaks/8xvlW1LicXc-SD.jpg') ?>"
+                            alt="patients-speak" class="video-thumbnail" data-video="8xvlW1LicXc">
+                        <div class="play-btn" data-video="8xvlW1LicXc">
+                            <i class="fas fa-play"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="patient-card">
+                    <div class="testi_video_wrapper">
+                        <img loading="lazy"
+                            src="<?= base_url('assets/frontend/images/patients-speaks/ocNR5GXhSwI-SD.jpg') ?>"
+                            alt="patients-speak" class="video-thumbnail" data-video="ocNR5GXhSwI">
+                        <div class="play-btn" data-video="ocNR5GXhSwI">
+                            <i class="fas fa-play"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="patient-card">
+                    <div class="testi_video_wrapper">
+                        <img loading="lazy"
+                            src="<?= base_url('assets/frontend/images/patients-speaks/GZJ5krMasKs-SD.jpg') ?>"
+                            alt="patients-speak" class="video-thumbnail" data-video="GZJ5krMasKs">
+                        <div class="play-btn" data-video="GZJ5krMasKs">
+                            <i class="fas fa-play"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="patient-card">
+                    <div class="testi_video_wrapper">
+                        <img loading="lazy"
+                            src="<?= base_url('assets/frontend/images/patients-speaks/iVgIU_kpVyY-SD.jpg') ?>"
+                            alt="patients-speak" class="video-thumbnail" data-video="iVgIU_kpVyY">
+                        <div class="play-btn" data-video="iVgIU_kpVyY">
+                            <i class="fas fa-play"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="patient-card">
+                    <div class="testi_video_wrapper">
+                        <img loading="lazy"
+                            src="<?= base_url('assets/frontend/images/patients-speaks/Pt5pRZVXifs-SD.jpg') ?>"
+                            alt="patients-speak" class="video-thumbnail" data-video="Pt5pRZVXifs">
+                        <div class="play-btn" data-video="Pt5pRZVXifs">
+                            <i class="fas fa-play"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="patient-card">
+                    <div class="testi_video_wrapper">
+                        <img loading="lazy"
+                            src="<?= base_url('assets/frontend/images/patients-speaks/hNFVxWw9zSo-SD.jpg') ?>"
+                            alt="patients-speak" class="video-thumbnail" data-video="hNFVxWw9zSo">
+                        <div class="play-btn" data-video="hNFVxWw9zSo">
+                            <i class="fas fa-play"></i>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
-
-    <?= view('frontend/includes/service-gallery', [
-        'serviceGalleryKicker' => 'Treatment Gallery',
-        'serviceGalleryTitle' => 'A closer look at laser tongue tie care.',
-        'serviceGallerySubtitle' => 'Real treatment visuals highlight the gentle, precise, and child-focused approach used throughout laser tongue tie care.',
-        'serviceGalleryImages' => $serviceGalleryImages,
-    ]) ?>
 
     <section class="kids-service-section">
         <div class="container">
@@ -288,5 +462,12 @@ $serviceGalleryImages = [
         </div>
     </section>
 </main>
+
+<div id="videoModal" class="video-modal">
+    <div class="video-modal-content">
+        <span class="close-video">&times;</span>
+        <iframe id="videoFrame" src="" frameborder="0" allowfullscreen></iframe>
+    </div>
+</div>
 
 <?= $this->endSection() ?>

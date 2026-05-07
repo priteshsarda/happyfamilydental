@@ -17,6 +17,8 @@ $buildAppointmentWhatsappLink = static function (string $phoneNumber, string $lo
     );
 };
 
+$locationSpotlightSubtitle = 'HAPPY KIDS & FAMILY DENTAL CLINIC. Orthodontics & Tongue Tie Center';
+
 $primaryPhoneDisplay = '+91 8600100430';
 $primaryPhoneLink = 'tel:+918600100430';
 $primaryWhatsappLink = 'https://wa.me/918600100430';
@@ -43,8 +45,8 @@ $contactHighlights = [
     [
         'icon' => 'fa-clock',
         'title' => 'Clinic Hours',
-        'value' => 'Mon - Sat, 09:00 AM - 08:00 PM',
-        'description' => 'Sunday visits are available by appointment.',
+        'value' => 'Monday - Sunday, 10:00 AM - 09:00 PM',
+        'description' => 'Open every day for appointments, treatment visits, and family dental care.',
     ],
 ];
 
@@ -53,7 +55,7 @@ $clinicLocations = [
         'card_class' => 'location-spotlight-card--blue',
         'location_name' => 'Kharadi',
         'badge' => 'Fountain Road, Kharadi',
-        'subtitle' => 'Children Dentist, Orthodontics & Tongue Tie Care',
+        'subtitle' => $locationSpotlightSubtitle,
         'address' => 'Gate Number 4, Clover Galleria 02, Fountain Road, near Forest Society, EON Free Zone, Kharadi, Pune, Maharashtra 411014',
         'phone_display' => '+91 8600100430',
         'phone_link' => 'tel:+918600100430',
@@ -66,7 +68,7 @@ $clinicLocations = [
         'card_class' => 'location-spotlight-card--rose',
         'location_name' => 'Hadapsar',
         'badge' => 'Hadapsar',
-        'subtitle' => 'Children Dentist, Braces & Tongue Tie Specialist',
+        'subtitle' => $locationSpotlightSubtitle,
         'address' => 'City Center, near Vaibhav Complex, Laxmi Vihar, Hadapsar, Pune, Maharashtra 411028',
         'phone_display' => '+91 8600001623',
         'phone_link' => 'tel:+918600001623',
@@ -79,7 +81,7 @@ $clinicLocations = [
         'card_class' => 'location-spotlight-card--mint',
         'location_name' => 'Keshav Nagar',
         'badge' => 'Keshav Nagar, Mundhwa',
-        'subtitle' => 'Family Dental Care for Kids and Adults',
+        'subtitle' => $locationSpotlightSubtitle,
         'address' => 'Shop No. 4, GODREJ REJUVE, Ground Floor, near Renuka Mata Mandir, Keshav Nagar, Pune, Maharashtra 411036',
         'phone_display' => '+91 9766662531',
         'phone_link' => 'tel:+919766662531',
@@ -93,15 +95,9 @@ $clinicLocations = [
 $clinicHours = [
     [
         'icon' => 'fa-calendar-days',
-        'label' => 'Monday - Saturday',
-        'time' => '09:00 AM - 08:00 PM',
-        'description' => 'Routine appointments, kids care, family dentistry, braces, and follow-up visits.',
-    ],
-    [
-        'icon' => 'fa-bell-concierge',
-        'label' => 'Sunday',
-        'time' => 'By Appointment Only',
-        'description' => 'Reach out first and our team will guide you on availability and urgent concerns.',
+        'label' => 'Monday - Sunday',
+        'time' => '10:00 AM - 09:00 PM',
+        'description' => 'Appointments available throughout the week for family dentistry, kids care, braces, and follow-up visits.',
     ],
 ];
 

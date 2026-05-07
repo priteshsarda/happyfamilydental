@@ -19,6 +19,7 @@ $seoOgImage = (string) ($ogImage ?? base_url('assets/frontend/images/logo/logo.w
 $seoOgImageAlt = trim((string) ($ogImageAlt ?? $seoTitle));
 $seoTwitterCard = trim((string) ($twitterCard ?? 'summary_large_image'));
 $seoLocale = trim((string) ($ogLocale ?? 'en_IN'));
+$bookAppointmentUrl = base_url('contact') . '#contact-locations';
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -67,6 +68,10 @@ $seoLocale = trim((string) ($ogLocale ?? 'en_IN'));
                 <a class="site-logo" href="<?= base_url('/') ?>">
                     <img src="<?= base_url('assets/frontend/images/logo/logo.webp') ?>" alt="Happy Family Dental Clinic"
                         class="img-fluid">
+                </a>
+
+                <a class="btn btn-primary header-appointment-btn d-lg-none" href="<?= esc($bookAppointmentUrl, 'attr') ?>">
+                    Book Appointment
                 </a>
 
                 <button class="nav-toggler navbar-toggler" type="button" data-bs-toggle="collapse"
@@ -119,12 +124,12 @@ $seoLocale = trim((string) ($ogLocale ?? 'en_IN'));
                             <a class="nav-link <?= $isContactActive ? 'active' : '' ?>"
                                 href="<?= base_url('contact') ?>">Contact</a>
                         </li>
-                        <!-- <li class="ms-lg-4 mt-3 mt-lg-0">
-                            <a class="btn btn-primary <?= $isBookAppointmentActive ? 'active' : '' ?>"
-                                href="<?= base_url('book-appointment') ?>">
+                        <li class="ms-lg-4 mt-3 mt-lg-0 d-none d-lg-block">
+                            <a class="btn btn-primary header-appointment-btn <?= $isBookAppointmentActive ? 'active' : '' ?>"
+                                href="<?= esc($bookAppointmentUrl, 'attr') ?>">
                                 Book Appointment
                             </a>
-                        </li> -->
+                        </li>
                     </ul>
                 </div>
             </nav>
@@ -239,8 +244,8 @@ $seoLocale = trim((string) ($ogLocale ?? 'en_IN'));
                 <div class="col-lg-2 col-md-6">
                     <h5 class="footer-heading">We're Available</h5>
                     <ul class="footer-links footer-hours-list">
-                        <li><strong>Monday - Saturday</strong><br>09:00 AM - 08:00 PM</li>
-                        <li><strong>Sunday</strong><br>By Appointment Only</li>
+                        <li><strong>Monday - Sunday</strong><br>10:00 AM - 09:00 PM</li>
+
                     </ul>
                 </div>
             </div>
